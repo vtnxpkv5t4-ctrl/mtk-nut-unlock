@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from nebumtk_unlock_tools.lk.ubl.catalog import LocatorRecord, PatchCatalog, PatchRecord
-from nebumtk_unlock_tools.lk.ubl.xingc_locator import locate_patch
+from mtk_nut_unlock.lk.ubl.catalog import LocatorRecord, PatchCatalog, PatchRecord
+from mtk_nut_unlock.lk.ubl.xingc_locator import locate_patch
 
 from tests._payload_material import xingc_catalog_or_skip
 
@@ -189,7 +189,7 @@ def test_unlock_never_short_circuits_on_a_reported_unlocked_state(monkeypatch) -
     previously returned success without delivering any token.
     """
 
-    from nebumtk_unlock_tools.lk import xingc_service
+    from mtk_nut_unlock.lk import xingc_service
 
     service = xingc_service.XingcUnlockService()
     monkeypatch.setattr(service, "readiness_check", lambda **_k: None)

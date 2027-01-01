@@ -13,18 +13,18 @@ from typing import get_type_hints
 
 import pytest
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.device import ConnectedDevice, DeviceProfile
-from nebumtk_unlock_tools.core.errors import FlowCancelledError, PartitionError, VerificationError
-from nebumtk_unlock_tools.core.operation_files import (
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.device import ConnectedDevice, DeviceProfile
+from mtk_nut_unlock.core.errors import FlowCancelledError, PartitionError, VerificationError
+from mtk_nut_unlock.core.operation_files import (
     OperationFiles,
     VerifiedFileSnapshot,
     snapshot_regular_file,
 )
-from nebumtk_unlock_tools.core.partition import BackupRecord, PartitionOps
-from nebumtk_unlock_tools.core.slot import SlotManager
-from nebumtk_unlock_tools.flows.base import FlowContext
-from nebumtk_unlock_tools.flows import stages
+from mtk_nut_unlock.core.partition import BackupRecord, PartitionOps
+from mtk_nut_unlock.core.slot import SlotManager
+from mtk_nut_unlock.flows.base import FlowContext
+from mtk_nut_unlock.flows import stages
 
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
@@ -894,7 +894,7 @@ def test_one_click_xingc_requires_expected_bootloader_slot_and_unlocked_result(
 
 
 def test_factory_uses_bundled_directional_misc_for_complete_vivo_flow(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.flows.factory import create_flow
+    from mtk_nut_unlock.flows.factory import create_flow
 
     with pytest.raises(ValueError, match="未知 flow_kind"):
         create_flow(
@@ -1291,7 +1291,7 @@ def test_write_inactive_final_snapshot_and_slot_guard_runs_after_setrw_preflight
 
 
 def test_worker_fastboot_device_uses_live_serial_mode_and_slot_without_workspace_session(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from nebumtk_unlock_tools.gui.worker import FlowWorker
+    from mtk_nut_unlock.gui.worker import FlowWorker
 
     class WorkerFastboot(FakeFastboot):
         pass
@@ -1306,9 +1306,9 @@ def test_worker_fastboot_device_uses_live_serial_mode_and_slot_without_workspace
 
     profile = _profile(brand="oppo")
     worker = FlowWorker(tmp_path, tmp_path / "workspace", Settings(), "SERIAL", "oppo-test", "oppo_unlock")
-    monkeypatch.setattr("nebumtk_unlock_tools.core.env.EnvChecker.validate_fastboot", lambda self: SimpleNamespace(fastboot="fastboot"))
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.worker.FastbootClient", make_fastboot)
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.worker.WorkspaceManager", lambda *_: (_ for _ in ()).throw(AssertionError("WorkspaceManager must not be used")), raising=False)
+    monkeypatch.setattr("mtk_nut_unlock.core.env.EnvChecker.validate_fastboot", lambda self: SimpleNamespace(fastboot="fastboot"))
+    monkeypatch.setattr("mtk_nut_unlock.gui.worker.FastbootClient", make_fastboot)
+    monkeypatch.setattr("mtk_nut_unlock.gui.worker.WorkspaceManager", lambda *_: (_ for _ in ()).throw(AssertionError("WorkspaceManager must not be used")), raising=False)
 
     device = worker._device_for_fastboot(SimpleNamespace(), profile)
 
@@ -1329,21 +1329,21 @@ def test_worker_fastboot_device_rejects_extra_devices_fastbootd_unknown_mode_and
     mode: str,
     slot: str,
 ) -> None:
-    from nebumtk_unlock_tools.gui.worker import FlowWorker
+    from mtk_nut_unlock.gui.worker import FlowWorker
 
     def make_fastboot(binary: str, serial: str, log=None, cancelled=None):
         return FakeFastboot(serial, devices=[devices], modes=[mode], slots=[slot])
 
     worker = FlowWorker(tmp_path, tmp_path / "workspace", Settings(), "SERIAL", "oppo-test", "oppo_unlock")
-    monkeypatch.setattr("nebumtk_unlock_tools.core.env.EnvChecker.validate_fastboot", lambda self: SimpleNamespace(fastboot="fastboot"))
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.worker.FastbootClient", make_fastboot)
+    monkeypatch.setattr("mtk_nut_unlock.core.env.EnvChecker.validate_fastboot", lambda self: SimpleNamespace(fastboot="fastboot"))
+    monkeypatch.setattr("mtk_nut_unlock.gui.worker.FastbootClient", make_fastboot)
 
     with pytest.raises(VerificationError):
         worker._device_for_fastboot(SimpleNamespace(), _profile(brand="oppo"))
 
 
 def test_worker_error_and_cancel_paths_do_not_record_phase_outcomes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from nebumtk_unlock_tools.gui.worker import FlowWorker
+    from mtk_nut_unlock.gui.worker import FlowWorker
 
     profile = _profile(brand="oppo")
     errors: list[str] = []
@@ -1358,10 +1358,10 @@ def test_worker_error_and_cancel_paths_do_not_record_phase_outcomes(tmp_path: Pa
     worker = FlowWorker(tmp_path, tmp_path / "workspace", Settings(), "SERIAL", "oppo-test", "oppo_unlock")
     worker.finished_error.connect(lambda message: errors.append(message))
     worker.cancelled_signal.connect(lambda: cancellations.append(True))
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.worker.DeviceDetector", lambda *args, **kwargs: SimpleNamespace(get_profile_by_key=lambda _key: profile))
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.worker.create_flow", lambda *args, **kwargs: CancelFlow())
+    monkeypatch.setattr("mtk_nut_unlock.gui.worker.DeviceDetector", lambda *args, **kwargs: SimpleNamespace(get_profile_by_key=lambda _key: profile))
+    monkeypatch.setattr("mtk_nut_unlock.gui.worker.create_flow", lambda *args, **kwargs: CancelFlow())
     monkeypatch.setattr(FlowWorker, "_device_for_fastboot", lambda self, detector, profile: _device("_a"))
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.worker.WorkspaceManager", lambda *_: (_ for _ in ()).throw(AssertionError("phase recording must not use WorkspaceManager")), raising=False)
+    monkeypatch.setattr("mtk_nut_unlock.gui.worker.WorkspaceManager", lambda *_: (_ for _ in ()).throw(AssertionError("phase recording must not use WorkspaceManager")), raising=False)
 
     worker.run()
 
@@ -1448,7 +1448,7 @@ def test_vivo_xingc_lock_is_independent_and_rechecks_live_fastboot(
 
 
 def test_factory_requires_explicit_restore_and_sync_images(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.flows.factory import create_flow
+    from mtk_nut_unlock.flows.factory import create_flow
 
     with pytest.raises(ValueError, match="还原双槽原 LK|显式选择"):
         create_flow("restore_original_lk", PROJECT_ROOT, tmp_path / "workspace", Settings())
@@ -1567,8 +1567,8 @@ def test_restore_rejects_slot_change_during_wait_against_initial_live_slot_witho
 
 
 def test_restore_first_slot_mutation_guard_is_wrapped_by_production_flash_dual_lk_without_reboot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from nebumtk_unlock_tools.core.errors import FastbootError
-    from nebumtk_unlock_tools.core.fastboot import FastbootClient
+    from mtk_nut_unlock.core.errors import FastbootError
+    from mtk_nut_unlock.core.fastboot import FastbootClient
 
     source = _legacy_oppo_backup_lk(tmp_path)
     ctx = FlowCtx(tmp_path)
@@ -1605,8 +1605,8 @@ def test_restore_first_slot_mutation_guard_is_wrapped_by_production_flash_dual_l
 
 
 def test_restore_second_slot_mutation_after_lk_a_success_is_wrapped_and_does_not_reboot(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    from nebumtk_unlock_tools.core.errors import FastbootError
-    from nebumtk_unlock_tools.core.fastboot import FastbootClient
+    from mtk_nut_unlock.core.errors import FastbootError
+    from mtk_nut_unlock.core.fastboot import FastbootClient
 
     source = _legacy_oppo_backup_lk(tmp_path)
     ctx = FlowCtx(tmp_path)

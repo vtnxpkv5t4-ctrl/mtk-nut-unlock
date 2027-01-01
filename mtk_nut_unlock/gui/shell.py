@@ -105,7 +105,7 @@ class OnlineShell(ResponsiveShell):
         nav = QVBoxLayout(self.navigation_rail)
         nav.setContentsMargins(10, 16, 10, 12)
         nav.setSpacing(5)
-        self.wordmark = QLabel("NEBUMTK", self.navigation_rail)
+        self.wordmark = QLabel("MTK NUT", self.navigation_rail)
         self.wordmark.setObjectName("wordmark")
         nav.addWidget(self.wordmark)
         nav.addSpacing(10)
@@ -187,7 +187,7 @@ class OnlineShell(ResponsiveShell):
         self.navigation_rail.setFixedWidth(
             self.NAV_COMPACT_WIDTH if compact else self.NAV_EXPANDED_WIDTH
         )
-        self.wordmark.setText("N" if compact else "NEBUMTK")
+        self.wordmark.setText("M" if compact else "MTK NUT")
         self.wordmark.setAlignment(
             Qt.AlignmentFlag.AlignCenter if compact else Qt.AlignmentFlag.AlignLeft
         )

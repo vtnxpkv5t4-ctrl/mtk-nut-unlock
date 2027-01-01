@@ -10,8 +10,8 @@ from cryptography.hazmat.primitives.asymmetric import x25519
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 
-from nebumtk_unlock_tools.core.device_grant import build_grant_aad
-from nebumtk_unlock_tools.resources.offline_grant import OfflineGrantResponder
+from mtk_nut_unlock.core.device_grant import build_grant_aad
+from mtk_nut_unlock.resources.offline_grant import OfflineGrantResponder
 
 
 PAYLOAD_ID = "offline-protected-payload"
@@ -99,7 +99,7 @@ def test_offline_grant_requires_selected_adb_target() -> None:
 
 def test_production_sources_have_no_plaintext_preload_key_transport() -> None:
     root = Path(__file__).resolve().parent.parent
-    client = (root / "nebumtk_unlock_tools" / "core" / "root.py").read_text(
+    client = (root / "mtk_nut_unlock" / "core" / "root.py").read_text(
         encoding="utf-8"
     )
     wrapper = (root / "native" / "preload_wrapper" / "wrapper_main.c").read_text(

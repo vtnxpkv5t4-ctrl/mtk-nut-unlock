@@ -28,7 +28,7 @@ from ..core.platform_tools import resolve_platform_tools
 class SettingsDialog(QDialog):
     def __init__(self, settings: Settings, parent=None) -> None:
         super().__init__(parent)
-        self.setWindowTitle("NEBUMTK 设置")
+        self.setWindowTitle("MTK NUT Unlock 设置")
         self.setMinimumWidth(620)
         self._settings = settings
         self.platform_tools_edit = QLineEdit(settings.platform_tools_path)
@@ -112,7 +112,7 @@ class SettingsDialog(QDialog):
             self,
             "选择签名机型包",
             "",
-            "NEBUMTK Model Pack (*.nbmodel)",
+            "MTK NUT Model Pack (*.nbmodel)",
         )
         if not path:
             return
@@ -121,11 +121,11 @@ class SettingsDialog(QDialog):
 
             _target, revision = install_model_pack(Path(path))
         except Exception as exc:
-            QMessageBox.critical(self, "NEBUMTK", f"机型包导入失败: {exc}")
+            QMessageBox.critical(self, "MTK NUT Unlock", f"机型包导入失败: {exc}")
             return
         QMessageBox.information(
             self,
-            "NEBUMTK",
+            "MTK NUT Unlock",
             f"机型目录已导入（revision {revision}），保存设置后生效。",
         )
 
@@ -147,7 +147,7 @@ class SettingsDialog(QDialog):
             except Exception as exc:
                 QMessageBox.critical(
                     self,
-                    "NEBUMTK",
+                    "MTK NUT Unlock",
                     f"无效的 platform-tools 路径:\n{normalized}\n\n{exc}",
                 )
                 return
@@ -158,7 +158,7 @@ class SettingsDialog(QDialog):
         ):
             reply = QMessageBox.warning(
                 self,
-                "NEBUMTK 测试模式",
+                "MTK NUT Unlock 测试模式",
                 "测试模式会忽略品牌、型号、设备代号和固件匹配，并允许手动选择受保护运行配置。\n\n"
                 "设备序列号、传输模式、槽位、分区容量、镜像哈希和写入前复核不会放宽。确认开启？",
                 QMessageBox.Yes | QMessageBox.No,

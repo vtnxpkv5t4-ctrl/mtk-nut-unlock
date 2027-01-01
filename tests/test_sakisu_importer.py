@@ -12,7 +12,7 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import VerificationError
+from mtk_nut_unlock.core.errors import VerificationError
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +72,7 @@ def _signed_apk(
 
 
 def _spec(apk: bytes, patcher: bytes, certificate: bytes):
-    from nebumtk_unlock_tools.sakisu.importer import OfficialApkSpec
+    from mtk_nut_unlock.sakisu.importer import OfficialApkSpec
 
     return OfficialApkSpec(
         repository="XingChenRS/SakiSU",
@@ -90,7 +90,7 @@ def _spec(apk: bytes, patcher: bytes, certificate: bytes):
 
 
 def test_official_apk_and_patcher_identity_is_exactly_pinned() -> None:
-    from nebumtk_unlock_tools.sakisu.importer import OFFICIAL_APK
+    from mtk_nut_unlock.sakisu.importer import OFFICIAL_APK
 
     assert OFFICIAL_APK.repository == "XingChenRS/SakiSU"
     assert OFFICIAL_APK.tag == "v4.3.0-sakisu.1"
@@ -113,7 +113,7 @@ def test_official_apk_and_patcher_identity_is_exactly_pinned() -> None:
 
 
 def test_importer_extracts_only_reviewed_member_and_writes_public_manifest(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu.importer import import_official_apk
+    from mtk_nut_unlock.sakisu.importer import import_official_apk
 
     certificate = b"approved-certificate"
     patcher = _elf(
@@ -156,7 +156,7 @@ def test_importer_extracts_only_reviewed_member_and_writes_public_manifest(tmp_p
 def test_importer_rejects_every_identity_boundary(tmp_path: Path, failure: str) -> None:
     from dataclasses import replace
 
-    from nebumtk_unlock_tools.sakisu.importer import import_official_apk
+    from mtk_nut_unlock.sakisu.importer import import_official_apk
 
     certificate = b"approved-certificate"
     markers = (
@@ -199,7 +199,7 @@ def test_importer_rejects_every_identity_boundary(tmp_path: Path, failure: str) 
 
 
 def test_committed_android_patcher_matches_import_manifest() -> None:
-    from nebumtk_unlock_tools.sakisu.locations import (
+    from mtk_nut_unlock.sakisu.locations import (
         ASSET_ARM64,
         missing_assets_message,
         sakisu_dir,
@@ -208,7 +208,7 @@ def test_committed_android_patcher_matches_import_manifest() -> None:
     store = sakisu_dir(PROJECT_ROOT, needs=ASSET_ARM64)
     if not (store / ASSET_ARM64).is_file():
         pytest.skip(missing_assets_message(store))
-    from nebumtk_unlock_tools.sakisu.importer import OFFICIAL_APK, load_imported_patcher
+    from mtk_nut_unlock.sakisu.importer import OFFICIAL_APK, load_imported_patcher
 
     snapshot, manifest = load_imported_patcher(PROJECT_ROOT)
 

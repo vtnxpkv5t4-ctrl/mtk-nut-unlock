@@ -10,19 +10,19 @@ from types import SimpleNamespace
 
 import pytest
 
-from nebumtk_unlock_tools.core import backup_export, partition as partition_module
-from nebumtk_unlock_tools.core.backup_export import (
+from mtk_nut_unlock.core import backup_export, partition as partition_module
+from mtk_nut_unlock.core.backup_export import (
     BACKUP_MANIFEST_FILENAME,
     publish_to_desktop,
 )
-from nebumtk_unlock_tools.core.errors import FlowCancelledError, VerificationError
-from nebumtk_unlock_tools.core.operation_files import OperationFiles
-from nebumtk_unlock_tools.core.partition import (
+from mtk_nut_unlock.core.errors import FlowCancelledError, VerificationError
+from mtk_nut_unlock.core.operation_files import OperationFiles
+from mtk_nut_unlock.core.partition import (
     PartitionInventory,
     PartitionInventoryEntry,
     PartitionOps,
 )
-from nebumtk_unlock_tools.core.runner import CommandResult
+from mtk_nut_unlock.core.runner import CommandResult
 
 
 @dataclass
@@ -262,7 +262,7 @@ def test_manifest_v3_records_actual_device_provenance_product_block_time_and_bui
 ) -> None:
     source = tmp_path / "lk_a.bin"
     source.write_bytes(b"already-patched-lk")
-    from nebumtk_unlock_tools.core.partition import BackupRecord
+    from mtk_nut_unlock.core.partition import BackupRecord
 
     record = BackupRecord(
         "lk_a",

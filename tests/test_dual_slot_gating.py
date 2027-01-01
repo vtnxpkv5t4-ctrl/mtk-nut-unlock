@@ -16,9 +16,9 @@ from pathlib import Path
 import pytest
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
-from nebumtk_unlock_tools.gui.main_window import MainWindow
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
+from mtk_nut_unlock.gui.main_window import MainWindow
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,8 +85,8 @@ def test_dual_slot_sync_uses_the_field_proven_finalization() -> None:
 
     import inspect
 
-    from nebumtk_unlock_tools.flows import stages
-    from nebumtk_unlock_tools.flows.factory import create_flow
+    from mtk_nut_unlock.flows import stages
+    from mtk_nut_unlock.flows.factory import create_flow
 
     flow = create_flow(
         "dual_slot_sync",
@@ -110,7 +110,7 @@ def test_dual_slot_sync_uses_the_field_proven_finalization() -> None:
 def test_button_is_wired_to_the_dual_slot_flow() -> None:
     """A button that names the 1.1 path must actually start it."""
 
-    source = (ROOT / "nebumtk_unlock_tools" / "gui" / "main_window.py").read_text(
+    source = (ROOT / "mtk_nut_unlock" / "gui" / "main_window.py").read_text(
         encoding="utf-8"
     )
     assert (

@@ -18,8 +18,8 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-MAIN_WINDOW = ROOT / "nebumtk_unlock_tools" / "gui" / "main_window.py"
-FACTORY = ROOT / "nebumtk_unlock_tools" / "flows" / "factory.py"
+MAIN_WINDOW = ROOT / "mtk_nut_unlock" / "gui" / "main_window.py"
+FACTORY = ROOT / "mtk_nut_unlock" / "flows" / "factory.py"
 
 _KIND_RE = re.compile(r"^[a-z][a-z0-9_]{3,}$")
 
@@ -129,8 +129,8 @@ def test_each_ui_kind_constructs_or_raises_a_guard_error(kind: str) -> None:
     a missing-input guard, which is the caller's responsibility to satisfy.
     """
 
-    from nebumtk_unlock_tools.config.store import Settings
-    from nebumtk_unlock_tools.flows.factory import create_flow
+    from mtk_nut_unlock.config.store import Settings
+    from mtk_nut_unlock.flows.factory import create_flow
 
     tmp = ROOT / ".test-workspace"
     image = ROOT / "pyproject.toml"  # any existing path stands in for an LK
@@ -153,11 +153,11 @@ def test_each_ui_kind_constructs_or_raises_a_guard_error(kind: str) -> None:
 # The window reaches into its pages by attribute. A page rename or a dropped
 # widget must fail here rather than at the first click.
 PAGE_SOURCES = {
-    "partition_page": "nebumtk_unlock_tools/gui/pages/partitions.py",
-    "authorized_page": "nebumtk_unlock_tools/gui/pages/root_unlock.py",
-    "images_page": "nebumtk_unlock_tools/gui/pages/images_recovery.py",
-    "advanced_page": "nebumtk_unlock_tools/gui/pages/tools_settings.py",
-    "device_page": "nebumtk_unlock_tools/gui/pages/device.py",
+    "partition_page": "mtk_nut_unlock/gui/pages/partitions.py",
+    "authorized_page": "mtk_nut_unlock/gui/pages/root_unlock.py",
+    "images_page": "mtk_nut_unlock/gui/pages/images_recovery.py",
+    "advanced_page": "mtk_nut_unlock/gui/pages/tools_settings.py",
+    "device_page": "mtk_nut_unlock/gui/pages/device.py",
 }
 
 

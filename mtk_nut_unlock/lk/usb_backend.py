@@ -103,7 +103,7 @@ def get_libusb_backend() -> Any:
     raise RuntimeError(
         "PyUSB 无可用 libusb 后端（No backend available）。"
         f"{detail}。"
-        "请确认使用最新 NEBUMTK 构建，"
+        "请确认使用最新 MTK NUT Unlock 构建，"
         "设备驱动为 WinUSB/libusbK（可用 Zadig），"
         "或将 libusb-1.0.dll 放在 exe 同目录。"
     )

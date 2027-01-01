@@ -6,12 +6,12 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.adb import AdbClient
-from nebumtk_unlock_tools.core.fastboot import FastbootClient
-from nebumtk_unlock_tools.core import operation_files
-from nebumtk_unlock_tools.flows.factory import create_flow
-from nebumtk_unlock_tools.flows.stages import (
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.adb import AdbClient
+from mtk_nut_unlock.core.fastboot import FastbootClient
+from mtk_nut_unlock.core import operation_files
+from mtk_nut_unlock.flows.factory import create_flow
+from mtk_nut_unlock.flows.stages import (
     DualSlotSyncFlow,
     RestoreOriginalLkFlow,
     VivoCompleteUnlockFlow,
@@ -22,8 +22,8 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_persistent_root_sources_and_resources_are_removed() -> None:
-    assert not (PROJECT_ROOT / "nebumtk_unlock_tools" / "flows" / "ksu.py").exists()
-    assert not (PROJECT_ROOT / "nebumtk_unlock_tools" / "ksu").exists()
+    assert not (PROJECT_ROOT / "mtk_nut_unlock" / "flows" / "ksu.py").exists()
+    assert not (PROJECT_ROOT / "mtk_nut_unlock" / "ksu").exists()
     assert not (PROJECT_ROOT / "apk").exists()
     assert not (PROJECT_ROOT / "tools" / "embed_ksu_resources.py").exists()
 

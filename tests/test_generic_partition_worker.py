@@ -10,8 +10,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtWidgets import QApplication
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.runner import CommandResult
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.runner import CommandResult
 
 
 class ProbeAdb:
@@ -32,8 +32,8 @@ def test_custom_su_probe_worker_runs_fixed_id_and_returns_typed_result(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.gui import worker as worker_module
-    from nebumtk_unlock_tools.gui.worker import CustomSuProbeWorker
+    from mtk_nut_unlock.gui import worker as worker_module
+    from mtk_nut_unlock.gui.worker import CustomSuProbeWorker
 
     app = QApplication.instance() or QApplication([])
     ProbeAdb.calls = []

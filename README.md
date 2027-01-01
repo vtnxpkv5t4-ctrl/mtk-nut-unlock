@@ -1,4 +1,4 @@
-# NEBUMTK Unlock Tools — open source
+# MTK NUT Unlock — open source (fork of NEBUMTK Unlock Tools)
 
 MediaTek v6 bootloader unlock and local partition work for Windows, as a single
 Python/PySide6 desktop application. Fully local: no server, no account, no
@@ -16,7 +16,7 @@ baselines of the same product:
 
 ```powershell
 git log --oneline baseline/1.1
-git diff baseline/1.1..main -- nebumtk_unlock_tools
+git diff baseline/1.1..main -- mtk_nut_unlock
 # 或者并排工作树
 git worktree add ..\nut-1.1 baseline/1.1
 ```
@@ -41,14 +41,14 @@ git worktree add ..\nut-1.1 baseline/1.1
 ## 代码结构
 
 ```text
-nebumtk_unlock_tools.__main__ -> app.main()
+mtk_nut_unlock.__main__ -> app.main()
   -> gui.main_window.MainWindow      (五页：设备 / 分区与备份 / Root 与解锁 / 镜像与恢复 / 工具与设置)
   -> QThread workers
   -> flows.factory.create_flow()     (flow_kind -> typed flow)
   -> FlowContext + AdbClient/FastbootClient + ResourceLoader + OperationFiles
 ```
 
-- `nebumtk_unlock_tools/` 是产品本体，`tests/` 是可执行契约。
+- `mtk_nut_unlock/` 是产品本体，`tests/` 是可执行契约。
 - `core/operation_files`（不可变输入与操作私有输出）、`core/safety`（终局复验）、
   `core/slot`（活动/非活动槽配对）、`resources/loader`（preload 物化）、
   `lk/ubl_service` + `lk/xingc_service`（LK 补丁与 Xingc 授权）是关键契约层。
@@ -64,7 +64,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install pytest==9.0.2
 $env:QT_QPA_PLATFORM = "offscreen"
 .\.venv\Scripts\python.exe -m pytest -q --basetemp=.pytest-basetemp
-.\.venv\Scripts\python.exe -m nebumtk_unlock_tools
+.\.venv\Scripts\python.exe -m mtk_nut_unlock
 ```
 
 测试里有 19 个用例依赖操作者私有素材（payload `.so`、Xingc 目录、审阅过的静态
@@ -83,8 +83,8 @@ $env:QT_QPA_PLATFORM = "offscreen"
 ## 构建
 
 ```powershell
-.\scripts\build.ps1 -Channel Offline      # Nuitka standalone -> dist/nebumtk_unlock_tools.dist
-python tools\audit_distribution.py dist\nebumtk_unlock_tools.dist
+.\scripts\build.ps1 -Channel Offline      # Nuitka standalone -> dist/mtk_nut_unlock.dist
+python tools\audit_distribution.py dist\mtk_nut_unlock.dist
 .\scripts\package-sfx.ps1                 # 可选：打成自解压 exe
 ```
 

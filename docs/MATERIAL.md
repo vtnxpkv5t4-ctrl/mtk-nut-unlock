@@ -5,7 +5,7 @@
 
 ## 1. 有效路径
 
-解析顺序（`nebumtk_unlock_tools/keymaterial.py`）：
+解析顺序（`mtk_nut_unlock/keymaterial.py`）：
 
 1. 显式传入的 `root=`（工具与测试）；
 2. 环境变量 `NUT_MATERIAL_ROOT`；

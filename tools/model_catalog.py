@@ -17,8 +17,8 @@ from typing import Any
 
 import yaml
 
-from nebumtk_unlock_tools.core.device import PrivilegeRuntime
-from nebumtk_unlock_tools.core.errors import DeviceMatchError
+from mtk_nut_unlock.core.device import PrivilegeRuntime
+from mtk_nut_unlock.core.errors import DeviceMatchError
 
 
 class CatalogError(ValueError):

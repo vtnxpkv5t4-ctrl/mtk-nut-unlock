@@ -9,10 +9,10 @@ from collections import OrderedDict
 from pathlib import Path
 from typing import Optional, Union, overload
 
-from nebumtk_unlock_tools.lk.vendor.liblk.constants import Magic
-from nebumtk_unlock_tools.lk.vendor.liblk.exceptions import InvalidLkPartition, NeedleNotFoundException
-from nebumtk_unlock_tools.lk.vendor.liblk.structures.header import ImageHeader, ImageType
-from nebumtk_unlock_tools.lk.vendor.liblk.structures.partition import LkPartition
+from mtk_nut_unlock.lk.vendor.liblk.constants import Magic
+from mtk_nut_unlock.lk.vendor.liblk.exceptions import InvalidLkPartition, NeedleNotFoundException
+from mtk_nut_unlock.lk.vendor.liblk.structures.header import ImageHeader, ImageType
+from mtk_nut_unlock.lk.vendor.liblk.structures.partition import LkPartition
 
 
 class LkImage:

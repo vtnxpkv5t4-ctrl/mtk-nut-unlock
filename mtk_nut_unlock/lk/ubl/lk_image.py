@@ -7,7 +7,7 @@ import hashlib
 from pathlib import Path
 
 
-from nebumtk_unlock_tools.lk.vendor.liblk.image import LkImage as LibLkImage
+from mtk_nut_unlock.lk.vendor.liblk.image import LkImage as LibLkImage
 
 
 @dataclass(frozen=True)

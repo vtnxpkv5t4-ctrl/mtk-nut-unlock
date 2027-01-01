@@ -174,7 +174,7 @@ class MainWindow(QMainWindow):
         self._confirmed_test_mode_fingerprint: tuple[str, str, str, str] | None = None
         self._last_scan_result: DeviceScanResult | None = None
 
-        self.setWindowTitle("NEBUMTK · MTK TOOLBOX")
+        self.setWindowTitle("MTK NUT Unlock · MTK TOOLBOX")
         self.setWindowFlag(Qt.WindowType.FramelessWindowHint, True)
         self.setAttribute(Qt.WidgetAttribute.WA_StyledBackground, True)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, False)
@@ -1917,7 +1917,7 @@ class MainWindow(QMainWindow):
             try:
                 self.settings_store.save(new_settings)
             except OSError as exc:
-                QMessageBox.critical(self, "NEBUMTK", f"保存设置失败: {exc}")
+                QMessageBox.critical(self, "MTK NUT Unlock", f"保存设置失败: {exc}")
                 return
             self.settings = new_settings
             self._apply_test_mode_state(
@@ -1951,13 +1951,13 @@ class MainWindow(QMainWindow):
         try:
             tools = EnvChecker(self.settings).validate(need_adb=True, need_fastboot=True)
         except EnvError as exc:
-            QMessageBox.critical(self, "NEBUMTK", str(exc))
+            QMessageBox.critical(self, "MTK NUT Unlock", str(exc))
             return
         directory = Path(tools.adb).resolve().parent
         if os.name == "nt":
             started = QProcess.startDetached("cmd.exe", ["/K"], str(directory))[0]
             if not started:
-                QMessageBox.critical(self, "NEBUMTK", "无法打开 Platform Tools 终端")
+                QMessageBox.critical(self, "MTK NUT Unlock", "无法打开 Platform Tools 终端")
             return
         QDesktopServices.openUrl(QUrl.fromLocalFile(str(directory)))
 
@@ -2131,22 +2131,22 @@ class MainWindow(QMainWindow):
     def _external_lk_paths(self, *, require_output: bool) -> tuple[Path, Path | None] | None:
         source = Path(self.source_lk_edit.text().strip())
         if not source.is_file() or source.stat().st_size <= 0:
-            QMessageBox.warning(self, "NEBUMTK", "请选择非空的原始 LK 文件")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请选择非空的原始 LK 文件")
             return None
         if not require_output:
             return source, None
         output_text = self.output_lk_edit.text().strip()
         if not output_text:
-            QMessageBox.warning(self, "NEBUMTK", "请选择 patched LK 输出路径")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请选择 patched LK 输出路径")
             return None
         output = Path(output_text)
         if source.resolve() == output.resolve():
-            QMessageBox.warning(self, "NEBUMTK", "原始 LK 与输出路径不能相同")
+            QMessageBox.warning(self, "MTK NUT Unlock", "原始 LK 与输出路径不能相同")
             return None
         if not output.parent.is_dir():
             QMessageBox.warning(
                 self,
-                "NEBUMTK",
+                "MTK NUT Unlock",
                 f"输出目录不存在: {output.parent}",
             )
             return None
@@ -2172,7 +2172,7 @@ class MainWindow(QMainWindow):
         except EnvError as exc:
             QMessageBox.critical(
                 self,
-                "NEBUMTK",
+                "MTK NUT Unlock",
                 _safe_diagnostic_error_message(exc),
             )
             return
@@ -2207,7 +2207,7 @@ class MainWindow(QMainWindow):
         self._append_activity("重启目标未确认", key=("reboot-error", message), error=True)
         QMessageBox.warning(
             self,
-            "NEBUMTK",
+            "MTK NUT Unlock",
             _safe_diagnostic_error_message(message),
         )
 
@@ -2234,7 +2234,7 @@ class MainWindow(QMainWindow):
             launch_serial = str(payload.get("serial", "")).strip()
             if not launch_serial or launch_serial != self._current_serial:
                 self._clear_xingc_context()
-                QMessageBox.warning(self, "NEBUMTK", "设备状态已变化，请重新读取 Xingc Token")
+                QMessageBox.warning(self, "MTK NUT Unlock", "设备状态已变化，请重新读取 Xingc Token")
                 return
             payload = dict(payload)
             payload["serial"] = launch_serial
@@ -2290,7 +2290,7 @@ class MainWindow(QMainWindow):
                 key=("xingc-device-race", str(operation)),
                 error=True,
             )
-            QMessageBox.warning(self, "NEBUMTK", "设备状态已变化，请重新读取 Xingc Token")
+            QMessageBox.warning(self, "MTK NUT Unlock", "设备状态已变化，请重新读取 Xingc Token")
             return
         if operation == "inspect_lk":
             ok, detail = value
@@ -2301,7 +2301,7 @@ class MainWindow(QMainWindow):
                 "ready" if ok else "warning",
             )
             if not ok:
-                QMessageBox.warning(self, "NEBUMTK", f"外部 LK 不可修补: {detail}")
+                QMessageBox.warning(self, "MTK NUT Unlock", f"外部 LK 不可修补: {detail}")
         elif operation == "xingc_token":
             token = value
             self._xingc_token, self._xingc_payload, self._xingc_serial = token, b"", result_serial
@@ -2323,7 +2323,7 @@ class MainWindow(QMainWindow):
         safe_message = _safe_diagnostic_error_message(message)
         if self.utility_worker is not None and self.utility_worker.operation == "inspect_lk":
             self._set_image_status(f"LK 工具操作失败：{safe_message}", "error")
-        QMessageBox.critical(self, "NEBUMTK", safe_message)
+        QMessageBox.critical(self, "MTK NUT Unlock", safe_message)
 
     def _on_utility_cancelled(self) -> None:
         if self.utility_worker is not None and self.utility_worker.operation.startswith("xingc_"):
@@ -2364,7 +2364,7 @@ class MainWindow(QMainWindow):
         if profile is None or not profile.has_capability("xingc"):
             QMessageBox.warning(
                 self,
-                "NEBUMTK",
+                "MTK NUT Unlock",
                 "The selected profile does not support Xingc LK inspection.",
             )
             return
@@ -2379,7 +2379,7 @@ class MainWindow(QMainWindow):
     # ---------- CMD ----------
     def run_cmd(self) -> None:
         if self._operation_active():
-            QMessageBox.warning(self, "NEBUMTK", "当前操作尚未结束，诊断功能暂不可用")
+            QMessageBox.warning(self, "MTK NUT Unlock", "当前操作尚未结束，诊断功能暂不可用")
             return
         command = self.cmd_edit.text().strip()
         if not command:
@@ -2390,7 +2390,7 @@ class MainWindow(QMainWindow):
         try:
             parsed = parse_diagnostic_command(command)
         except VerificationError as exc:
-            QMessageBox.warning(self, "NEBUMTK", str(exc))
+            QMessageBox.warning(self, "MTK NUT Unlock", str(exc))
             return
         use_fastboot = parsed.tool == "fastboot"
 
@@ -2400,7 +2400,7 @@ class MainWindow(QMainWindow):
                 need_fastboot=use_fastboot,
             )
         except EnvError as exc:
-            QMessageBox.critical(self, "NEBUMTK", str(exc))
+            QMessageBox.critical(self, "MTK NUT Unlock", str(exc))
             return
 
         binary = tools.fastboot if use_fastboot else tools.adb
@@ -2485,21 +2485,21 @@ class MainWindow(QMainWindow):
         text = self.preload_edit.text().strip()
         if not text:
             if required:
-                QMessageBox.warning(self, "NEBUMTK", "当前机型未配置内置受保护 preload")
+                QMessageBox.warning(self, "MTK NUT Unlock", "当前机型未配置内置受保护 preload")
             return None
         if not text.startswith("builtin:"):
-            QMessageBox.warning(self, "NEBUMTK", "禁止使用明文 preload.so")
+            QMessageBox.warning(self, "MTK NUT Unlock", "禁止使用明文 preload.so")
             return None
         return text
 
     def _resolve_patched_lk(self) -> Path | str | None:
         text = self.patched_lk_edit.text().strip()
         if not text:
-            QMessageBox.warning(self, "NEBUMTK", "请选择 patched lk")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请选择 patched lk")
             return None
         path = Path(text)
         if not path.is_file():
-            QMessageBox.warning(self, "NEBUMTK", f"patched lk 不存在: {path}")
+            QMessageBox.warning(self, "MTK NUT Unlock", f"patched lk 不存在: {path}")
             return None
         return path
 
@@ -2511,7 +2511,7 @@ class MainWindow(QMainWindow):
         if self._current_mode != expected:
             QMessageBox.warning(
                 self,
-                "NEBUMTK",
+                "MTK NUT Unlock",
                 f"当前连接模式是 {self._current_mode or '未检测到'}，此步骤需要 {expected}。"
                 "请先刷新并确认设备状态。",
             )
@@ -2536,7 +2536,7 @@ class MainWindow(QMainWindow):
             return
         profile = self._get_profile(str(self.model_combo.currentData() or ""))
         if profile is None:
-            QMessageBox.warning(self, "NEBUMTK", "请选择当前机型")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请选择当前机型")
             return
         preload = self._resolve_preload_override(required=False)
         if profile.brand.lower() == "honor":
@@ -2559,7 +2559,7 @@ class MainWindow(QMainWindow):
         if patched_lk is None:
             return
         if isinstance(patched_lk, str):
-            QMessageBox.warning(self, "NEBUMTK", "请选择本地 patched LK")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请选择本地 patched LK")
             return
         active = self._last_scan_result.slot_suffix if self._last_scan_result else ""
         if active not in {"_a", "_b"}:
@@ -2627,20 +2627,20 @@ class MainWindow(QMainWindow):
         ):
             QMessageBox.warning(
                 self,
-                "NEBUMTK",
+                "MTK NUT Unlock",
                 "检测到 custom LK。一键流程只使用本次设备备份并自动修补；"
                 "如需 custom LK，请清空这些字段并改用分步流程。",
             )
             return
         if self._selected_brand() != "vivo":
-            QMessageBox.warning(self, "NEBUMTK", "完整解锁流程目前仅适用于 Vivo")
+            QMessageBox.warning(self, "MTK NUT Unlock", "完整解锁流程目前仅适用于 Vivo")
             return
         try:
             profile = self._get_profile(str(self.model_combo.currentData() or ""))
             if profile is None:
                 raise VerificationError("请选择有效 Vivo 机型")
         except Exception as exc:
-            QMessageBox.warning(self, "NEBUMTK", f"一键流程前置检查失败: {exc}")
+            QMessageBox.warning(self, "MTK NUT Unlock", f"一键流程前置检查失败: {exc}")
             return
         preload = self._resolve_preload_override(required=True)
         if preload is None:
@@ -2660,7 +2660,7 @@ class MainWindow(QMainWindow):
         if install_sakisu_root and sakisu_init_boot is None and not sakisu_kmi:
             QMessageBox.warning(
                 self,
-                "NEBUMTK",
+                "MTK NUT Unlock",
                 "已勾选写入 SakiSU init_boot，但没有可用的补丁镜像：请先在"
                 "「镜像与恢复」页修补并选择 init_boot，或在那里选定 KMI 让本次流程现打。",
             )
@@ -2687,7 +2687,7 @@ class MainWindow(QMainWindow):
             return
         selected = self._selected_brand()
         if selected != brand and not MainWindow._test_mode_enabled(self):
-            QMessageBox.warning(self, "NEBUMTK", f"当前机型不是 {brand.upper()}，禁止执行该步骤")
+            QMessageBox.warning(self, "MTK NUT Unlock", f"当前机型不是 {brand.upper()}，禁止执行该步骤")
             return
         context = self._capture_device_action_context()
         if context is None:
@@ -2709,7 +2709,7 @@ class MainWindow(QMainWindow):
         if not self._require_mode("fastboot"):
             return False
         if self._selected_brand() != "vivo" and not MainWindow._test_mode_enabled(self):
-            QMessageBox.warning(self, "NEBUMTK", "当前机型不是 VIVO，禁止执行 Xingc 操作")
+            QMessageBox.warning(self, "MTK NUT Unlock", "当前机型不是 VIVO，禁止执行 Xingc 操作")
             return False
         return True
 
@@ -2731,7 +2731,7 @@ class MainWindow(QMainWindow):
         if not self._xingc_ready():
             return
         if not self._xingc_token or self._xingc_serial != self._current_serial:
-            QMessageBox.warning(self, "NEBUMTK", "请先为当前设备读取新的 Xingc Token")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请先为当前设备读取新的 Xingc Token")
             return
         self._start_utility(
             "xingc_sign",
@@ -2746,7 +2746,7 @@ class MainWindow(QMainWindow):
         if not self._xingc_ready():
             return
         if not self._xingc_payload or self._xingc_serial != self._current_serial:
-            QMessageBox.warning(self, "NEBUMTK", "请先读取并签名当前设备的 Xingc Token")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请先读取并签名当前设备的 Xingc Token")
             return
         self._start_utility(
             "xingc_auth",
@@ -2762,7 +2762,7 @@ class MainWindow(QMainWindow):
         if not self._require_mode("fastboot"):
             return
         if self._selected_brand() != "vivo" and not MainWindow._test_mode_enabled(self):
-            QMessageBox.warning(self, "NEBUMTK", "当前机型不支持 Xingc 回锁")
+            QMessageBox.warning(self, "MTK NUT Unlock", "当前机型不支持 Xingc 回锁")
             return
         context = self._capture_device_action_context()
         if context is None:
@@ -2784,7 +2784,7 @@ class MainWindow(QMainWindow):
         if not self._require_mode("fastboot"):
             return
         if self._selected_brand() != "vivo" and not MainWindow._test_mode_enabled(self):
-            QMessageBox.warning(self, "NEBUMTK", "当前机型不是 VIVO，禁止执行 Xingc 解锁")
+            QMessageBox.warning(self, "MTK NUT Unlock", "当前机型不是 VIVO，禁止执行 Xingc 解锁")
             return
         context = self._capture_device_action_context()
         if context is None:
@@ -2810,7 +2810,7 @@ class MainWindow(QMainWindow):
             profile is None
             or not ({"xingc", "generic_lk"} & set(profile.capabilities))
         ) and not MainWindow._test_mode_enabled(self):
-            QMessageBox.warning(self, "NEBUMTK", "当前 patched LK 双槽同步仅支持 Vivo")
+            QMessageBox.warning(self, "MTK NUT Unlock", "当前 patched LK 双槽同步仅支持 Vivo")
             return
         patched_lk = self._resolve_patched_lk()
         if patched_lk is None:
@@ -2864,7 +2864,7 @@ class MainWindow(QMainWindow):
             return
         source = Path(self.original_lk_edit.text().strip())
         if not source.is_file() or source.stat().st_size <= 0:
-            QMessageBox.warning(self, "NEBUMTK", "请选择非空的原机 LK")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请选择非空的原机 LK")
             return
         self._prepare_file_snapshot(
             source,
@@ -2975,7 +2975,7 @@ class MainWindow(QMainWindow):
         is_local = flow_kind in LOCAL_FLOWS
         target_serial = "" if is_local else self._current_serial
         if not is_local and not target_serial:
-            QMessageBox.warning(self, "NEBUMTK", "未检测到设备")
+            QMessageBox.warning(self, "MTK NUT Unlock", "未检测到设备")
             return
         if confirm:
             raise VerificationError("generic flow confirmation is prohibited")
@@ -2990,12 +2990,12 @@ class MainWindow(QMainWindow):
             try:
                 EnvChecker(self.settings).validate(need_adb=need_adb, need_fastboot=need_fastboot)
             except EnvError as exc:
-                QMessageBox.critical(self, "NEBUMTK", str(exc))
+                QMessageBox.critical(self, "MTK NUT Unlock", str(exc))
                 return
 
         model_key = self.model_combo.currentData() or ""
         if not model_key and not is_local:
-            QMessageBox.warning(self, "NEBUMTK", "请先选择机型")
+            QMessageBox.warning(self, "MTK NUT Unlock", "请先选择机型")
             return
         skip_profile_identity = (
             MainWindow._test_mode_enabled(self) if not is_local else False
@@ -3006,7 +3006,7 @@ class MainWindow(QMainWindow):
             else (str(model_key) if not is_local else "")
         )
         if skip_profile_identity and not runtime_model_key:
-            QMessageBox.warning(self, "NEBUMTK", "测试模式需要选择运行配置")
+            QMessageBox.warning(self, "MTK NUT Unlock", "测试模式需要选择运行配置")
             return
         if (
             skip_profile_identity
@@ -3185,7 +3185,7 @@ class MainWindow(QMainWindow):
         self._append_activity("流程失败", key=("flow-error", short), error=True)
         if self._flow_session_log is not None:
             self._flow_session_log(f"{self._active_flow_label or '设备操作'} 失败")
-        QMessageBox.critical(self, "NEBUMTK", short)
+        QMessageBox.critical(self, "MTK NUT Unlock", short)
 
     def _on_success(self) -> None:
         if self.worker is not None and self.worker.flow_kind == "patch_lk":
@@ -3300,7 +3300,7 @@ class MainWindow(QMainWindow):
         active_workers = self._operation_workers()
         if active_workers:
             reply = QMessageBox.question(
-                self, "NEBUMTK",
+                self, "MTK NUT Unlock",
                 "操作运行中，确认退出？（将先安全取消，操作结束后再关闭）",
             )
             if reply != QMessageBox.Yes:

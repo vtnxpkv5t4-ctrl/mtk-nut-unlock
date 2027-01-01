@@ -9,9 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from nebumtk_unlock_tools.core.device import ConnectedDevice, DeviceDetector, PrivilegeRuntime
-from nebumtk_unlock_tools.core.errors import DeviceMatchError
-from nebumtk_unlock_tools.core.root import RootEscalator
+from mtk_nut_unlock.core.device import ConnectedDevice, DeviceDetector, PrivilegeRuntime
+from mtk_nut_unlock.core.errors import DeviceMatchError
+from mtk_nut_unlock.core.root import RootEscalator
 from tests._payload_material import payload_source
 
 

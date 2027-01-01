@@ -21,10 +21,10 @@ code ..\nut-1.1        # 另一份工作树
 
 ```powershell
 # 只看产品包
-git diff baseline/1.1..main -- nebumtk_unlock_tools
+git diff baseline/1.1..main -- mtk_nut_unlock
 
 # 只看契约层
-git diff baseline/1.1..main -- nebumtk_unlock_tools/core
+git diff baseline/1.1..main -- mtk_nut_unlock/core
 
 # 文件清单变化
 git diff --stat baseline/1.1..main

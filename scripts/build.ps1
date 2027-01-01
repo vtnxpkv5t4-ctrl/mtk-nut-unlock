@@ -29,7 +29,7 @@ if ($OneFile) {
 
 Write-Host "Build channel: $Channel" -ForegroundColor Cyan
 $ExpectedChannel = $Channel.ToLowerInvariant()
-python -c "import sys; from nebumtk_unlock_tools.build_profile import BUILD_CHANNEL; expected=sys.argv[1]; actual=str(BUILD_CHANNEL).strip().lower(); print(f'Build profile channel: {actual}'); raise SystemExit(0 if actual == expected else f'build channel mismatch: source={actual}, requested={expected}')" $ExpectedChannel
+python -c "import sys; from mtk_nut_unlock.build_profile import BUILD_CHANNEL; expected=sys.argv[1]; actual=str(BUILD_CHANNEL).strip().lower(); print(f'Build profile channel: {actual}'); raise SystemExit(0 if actual == expected else f'build channel mismatch: source={actual}, requested={expected}')" $ExpectedChannel
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Build profile does not match requested release channel" -ForegroundColor Red
     exit $LASTEXITCODE
@@ -65,14 +65,14 @@ python -m nuitka `
     --enable-plugin=pyside6 `
     --include-data-dir=misc=misc `
     --output-dir=dist `
-    --output-filename=NEBUMTK_UNLOCK_TOOLS.exe `
+    --output-filename=MTK_NUT_UNLOCK.exe `
     --remove-output `
     --assume-yes-for-downloads `
     --python-flag=-m `
     --python-flag=no_docstrings `
     --python-flag=isolated `
     --python-flag=safe_path `
-    nebumtk_unlock_tools
+    mtk_nut_unlock
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Build failed with exit code $LASTEXITCODE" -ForegroundColor Red
@@ -80,8 +80,8 @@ if ($LASTEXITCODE -ne 0) {
 }
 
 if ($OneFile) {
-    $CompiledExePath = Join-Path $Root "dist\NEBUMTK_UNLOCK_TOOLS.exe"
-    $DistributionRoot = Join-Path $Root "dist\NEBUMTK_UNLOCK_TOOLS.onefile"
+    $CompiledExePath = Join-Path $Root "dist\MTK_NUT_UNLOCK.exe"
+    $DistributionRoot = Join-Path $Root "dist\MTK_NUT_UNLOCK.onefile"
     $ResolvedDistRoot = [System.IO.Path]::GetFullPath((Join-Path $Root "dist"))
     $ResolvedDistributionRoot = [System.IO.Path]::GetFullPath($DistributionRoot)
     if (-not $ResolvedDistributionRoot.StartsWith($ResolvedDistRoot + [System.IO.Path]::DirectorySeparatorChar)) {
@@ -92,14 +92,14 @@ if ($OneFile) {
         Remove-Item -LiteralPath $DistributionRoot -Recurse -Force
     }
     New-Item -ItemType Directory -Force -Path $DistributionRoot | Out-Null
-    $ExePath = Join-Path $DistributionRoot "NEBUMTK_UNLOCK_TOOLS.exe"
+    $ExePath = Join-Path $DistributionRoot "MTK_NUT_UNLOCK.exe"
     Move-Item -LiteralPath $CompiledExePath -Destination $ExePath -Force
 } else {
-    $ExePath = Join-Path $Root "dist\nebumtk_unlock_tools.dist\NEBUMTK_UNLOCK_TOOLS.exe"
+    $ExePath = Join-Path $Root "dist\mtk_nut_unlock.dist\MTK_NUT_UNLOCK.exe"
 }
 if (-not (Test-Path $ExePath)) {
     Write-Host "Build finished but expected exe not found: $ExePath" -ForegroundColor Red
-    Get-ChildItem (Join-Path $Root "dist") -Recurse -Filter "NEBUMTK_UNLOCK_TOOLS.exe" | ForEach-Object { $_.FullName }
+    Get-ChildItem (Join-Path $Root "dist") -Recurse -Filter "MTK_NUT_UNLOCK.exe" | ForEach-Object { $_.FullName }
     exit 1
 }
 
@@ -165,7 +165,7 @@ if (-not (Test-Path (Join-Path $SakisuTarget "official-patcher-windows-x64.exe")
 $LibusbPackage = python -c "import libusb; print(libusb.__file__)"
 $LibusbRoot = Join-Path (Split-Path $LibusbPackage -Parent) "_platform\_windows\x64"
 $LibusbSource = Join-Path $LibusbRoot "libusb-1.0.dll"
-$LibusbTarget = Join-Path (Split-Path $ExePath -Parent) "nebumtk_unlock_tools\lk\libusb\_platform\_windows\x64\libusb-1.0.dll"
+$LibusbTarget = Join-Path (Split-Path $ExePath -Parent) "mtk_nut_unlock\lk\libusb\_platform\_windows\x64\libusb-1.0.dll"
 if (-not (Test-Path $LibusbSource)) {
     Write-Host "libusb-1.0.dll source not found: $LibusbSource" -ForegroundColor Red
     exit 1
@@ -200,7 +200,7 @@ if (-not $SkipLaunchSmoke) {
         exit 1
     }
     Copy-Item -LiteralPath $DistributionRoot -Destination $SmokeRoot -Recurse -Force
-    $SmokeExe = Join-Path $SmokeRoot "NEBUMTK_UNLOCK_TOOLS.exe"
+    $SmokeExe = Join-Path $SmokeRoot "MTK_NUT_UNLOCK.exe"
     if (-not (Test-Path -LiteralPath $SmokeExe -PathType Leaf)) {
         Write-Host "Packaged smoke copy is missing the executable: $SmokeExe" -ForegroundColor Red
         Remove-Item -LiteralPath $SmokeRoot -Recurse -Force

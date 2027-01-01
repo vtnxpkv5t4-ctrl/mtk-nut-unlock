@@ -11,8 +11,8 @@ from .patcher import PatchError, apply_plan, build_plan
 from .validator import validate_output
 from .xingc_locator import locate_patch
 
-from nebumtk_unlock_tools.lk.vendor.liblk.image import LkImage as LibLkImage
-from nebumtk_unlock_tools.lk.vendor.liblk.structures.certificate import Certificate
+from mtk_nut_unlock.lk.vendor.liblk.image import LkImage as LibLkImage
+from mtk_nut_unlock.lk.vendor.liblk.structures.certificate import Certificate
 
 
 class UblError(RuntimeError):

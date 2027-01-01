@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from nebumtk_unlock_tools.core.device import DeviceDetector
+from mtk_nut_unlock.core.device import DeviceDetector
 from tools.model_catalog import CatalogError, compile_catalog, load_catalog
 from tools.migrate_legacy_catalog import migrate
 

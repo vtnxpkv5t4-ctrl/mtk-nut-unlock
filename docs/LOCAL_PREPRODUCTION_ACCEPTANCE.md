@@ -1,4 +1,4 @@
-# NEBUMTK 离线版预生产验收
+# MTK NUT Unlock 离线版预生产验收
 
 本清单用于当前离线交付。它不是历史测试报告；每次候选版本都必须重新填写实际命令、产物哈希和
 设备结果，不能沿用旧 `dist/` 或旧通过数。
@@ -68,7 +68,7 @@ python -m pytest -q tests --basetemp .pytest-offline-acceptance-<unique>
 
 ```powershell
 .\scripts\build.ps1 -Channel Offline
-python tools\audit_distribution.py dist\nebumtk_unlock_tools.dist
+python tools\audit_distribution.py dist\mtk_nut_unlock.dist
 ```
 
 - [ ] 构建脚本完成签名目录、受保护 preload、Xingc、platform-tools 和 libusb 检查。

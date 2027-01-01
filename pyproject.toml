@@ -1,7 +1,7 @@
 [project]
-name = "nebumtk-unlock-tools"
-version = "2.0.0"
-description = "NEBUMTK Bootloader unlock tool for MediaTek v6 devices (open source)"
+name = "mtk-nut-unlock"
+version = "2.0.0+fork.1"
+description = "MTK NUT Unlock — MediaTek v6 bootloader unlock tool (AGPL-3.0 fork of NEBUMTK Unlock Tools)"
 readme = "README.md"
 license = { text = "AGPL-3.0-only" }
 license-files = ["LICENSE"]
@@ -21,14 +21,14 @@ test = [
 ]
 
 [project.scripts]
-nebumtk = "nebumtk_unlock_tools.__main__:main"
+mtk-nut-unlock = "mtk_nut_unlock.__main__:main"
 
 [build-system]
 requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
-include = ["nebumtk_unlock_tools*"]
+include = ["mtk_nut_unlock*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

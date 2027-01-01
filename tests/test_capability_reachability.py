@@ -20,7 +20,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-MAIN_WINDOW = ROOT / "nebumtk_unlock_tools" / "gui" / "main_window.py"
+MAIN_WINDOW = ROOT / "mtk_nut_unlock" / "gui" / "main_window.py"
 DEVICES = ROOT / "devices.yaml"
 
 # ``has_xingc = "xingc" in capabilities`` and ``flashing_unlock = "flashing_unlock" in capabilities``

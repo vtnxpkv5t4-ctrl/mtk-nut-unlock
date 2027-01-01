@@ -130,7 +130,7 @@ BUILD_ARGS=(
     "--enable-plugin=pyside6"
     "--include-data-dir=misc=misc"
     "--output-dir=$OUTPUT_DIR"
-    "--output-filename=NEBUMTK_UNLOCK_TOOLS.exe"
+    "--output-filename=MTK_NUT_UNLOCK.exe"
     "--remove-output"
     "--assume-yes-for-downloads"
     "--python-flag=-m"
@@ -143,7 +143,7 @@ if (( ONEFILE == 1 )); then
     BUILD_ARGS+=("--onefile")
 fi
 
-BUILD_ARGS+=("nebumtk_unlock_tools")
+BUILD_ARGS+=("mtk_nut_unlock")
 
 WIN_CMD="cd /d $ROOT_WIN && python -m nuitka"
 for arg in "${BUILD_ARGS[@]}"; do
@@ -153,9 +153,9 @@ done
 WINEPREFIX="$WINEPREFIX" WINEDEBUG="$WINEDEBUG" wine cmd /c "$WIN_CMD"
 
 if (( ONEFILE == 1 )); then
-    EXE_PATH="$OUTPUT_DIR/NEBUMTK_UNLOCK_TOOLS.exe"
+    EXE_PATH="$OUTPUT_DIR/MTK_NUT_UNLOCK.exe"
 else
-    EXE_PATH="$OUTPUT_DIR/nebumtk_unlock_tools.dist/NEBUMTK_UNLOCK_TOOLS.exe"
+    EXE_PATH="$OUTPUT_DIR/mtk_nut_unlock.dist/MTK_NUT_UNLOCK.exe"
 fi
 
 if [[ ! -f platform-tools/adb.exe || ! -f platform-tools/fastboot.exe ]]; then
@@ -185,7 +185,7 @@ fi
 LIBUSB_PACKAGE_WIN="$(run_wine_python -c "import libusb; print(libusb.__file__)")"
 LIBUSB_PACKAGE_UNIX="$(WINEPREFIX="$WINEPREFIX" winepath -u "$LIBUSB_PACKAGE_WIN")"
 LIBUSB_SOURCE="$(dirname "$LIBUSB_PACKAGE_UNIX")/_platform/_windows/x64/libusb-1.0.dll"
-LIBUSB_TARGET="$(dirname "$EXE_PATH")/nebumtk_unlock_tools/lk/libusb/_platform/_windows/x64/libusb-1.0.dll"
+LIBUSB_TARGET="$(dirname "$EXE_PATH")/mtk_nut_unlock/lk/libusb/_platform/_windows/x64/libusb-1.0.dll"
 if [[ ! -f "$LIBUSB_SOURCE" ]]; then
     echo "libusb-1.0.dll source not found: $LIBUSB_SOURCE" >&2
     exit 1

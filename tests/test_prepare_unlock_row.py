@@ -24,13 +24,13 @@ from pathlib import Path
 import pytest
 from PySide6.QtWidgets import QApplication, QLabel, QMessageBox
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
-from nebumtk_unlock_tools.gui.main_window import MainWindow
-from nebumtk_unlock_tools.gui.pages.root_unlock import PREPARE_UNLOCK_NOTES
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
+from mtk_nut_unlock.gui.main_window import MainWindow
+from mtk_nut_unlock.gui.pages.root_unlock import PREPARE_UNLOCK_NOTES
 
 ROOT = Path(__file__).resolve().parents[1]
-UNLOCK_PAGE = ROOT / "nebumtk_unlock_tools" / "gui" / "pages" / "root_unlock.py"
+UNLOCK_PAGE = ROOT / "mtk_nut_unlock" / "gui" / "pages" / "root_unlock.py"
 
 # Brand -> a catalog record that carries it.  The row is reached from ADB.
 BRANDS = {"vivo": "vivox200", "honor": "honormagic8proair", "oppo": "oppofindx9"}

@@ -6,7 +6,7 @@ This document is the current implementation contract for the offline release. It
 
 The offline release contains the Nuitka client (no access password), the signed model/privilege-runtime catalog, authenticated preload wrappers supplied by the operator from `material/payloads/`, offline Xingc material read from `material/xingc/`, and the reviewed SakiSU Windows host patcher shipped plainly under `sakisu/`. There is no packer stage: the audited standalone directory is transported in a plain RAR5 SFX.
 
-Every protected resource is operator material, resolved by `nebumtk_unlock_tools/keymaterial.py` from an explicit root, `NUT_MATERIAL_ROOT`, or `<project>/material`. Nothing secret ships in the repository, and a missing file fails with `MaterialError` naming the path.
+Every protected resource is operator material, resolved by `mtk_nut_unlock/keymaterial.py` from an explicit root, `NUT_MATERIAL_ROOT`, or `<project>/material`. Nothing secret ships in the repository, and a missing file fails with `MaterialError` naming the path.
 
 Persistent Root management is not part of the product. Do not bundle or expose KernelSU, a SakiSU/ReSuki/Magisk manager, manager APKs, `libksud.so`, or a persistent-root flashing or install flow. The one approved exception is the documented SakiSU `init_boot` image patch boundary: it ships its reviewed Windows host patcher under `sakisu/` (hash-pinned at load) and only produces a verified local candidate image. `init_boot` and `vendor_boot` remain valid original-device backup entries where a profile declares them. scrcpy is not a release component.
 

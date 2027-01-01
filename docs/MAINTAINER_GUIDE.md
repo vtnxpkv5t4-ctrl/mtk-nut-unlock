@@ -1,4 +1,4 @@
-# NEBUMTK 维护手册
+# MTK NUT Unlock 维护手册
 
 本手册只记录当前仍生效的维护契约。源码、测试和 `AGENTS.md` 的约束高于本文。
 
@@ -21,7 +21,7 @@
 启动链：
 
 ```text
-nebumtk_unlock_tools.__main__
+mtk_nut_unlock.__main__
   -> app.main()
   -> MainWindow
   -> 后台 worker
@@ -36,7 +36,7 @@ nebumtk_unlock_tools.__main__
 GUI 当前按行为拆成五个区域：设备概览、预备流程、Fastboot 分区、品牌功能和高级工具。
 维护时不要把通用备份、写分区或 Fastboot 同步重新嵌回某个品牌页面。
 
-当前 flow 路由以 `nebumtk_unlock_tools/flows/factory.py` 为准：
+当前 flow 路由以 `mtk_nut_unlock/flows/factory.py` 为准：
 
 | flow kind | 模式 | 作用 |
 |---|---|---|
@@ -71,10 +71,10 @@ GUI 当前按行为拆成五个区域：设备概览、预备流程、Fastboot �
 
 主要实现：
 
-- `nebumtk_unlock_tools/core/root.py`：挑战、grant、执行、重试和清理。
-- `nebumtk_unlock_tools/resources/loader.py`：受保护 preload 解析。
-- `nebumtk_unlock_tools/core/device.py`：机型与 privilege runtime 契约。
-- `nebumtk_unlock_tools/flows/base.py`：flow 侧解析与临时提权入口。
+- `mtk_nut_unlock/core/root.py`：挑战、grant、执行、重试和清理。
+- `mtk_nut_unlock/resources/loader.py`：受保护 preload 解析。
+- `mtk_nut_unlock/core/device.py`：机型与 privilege runtime 契约。
+- `mtk_nut_unlock/flows/base.py`：flow 侧解析与临时提权入口。
 
 ## 4. 备份、操作文件与危险边界
 
@@ -94,7 +94,7 @@ GUI 当前按行为拆成五个区域：设备概览、预备流程、Fastboot �
 
 | 路径 | 当前职责 |
 |---|---|
-| `nebumtk_unlock_tools/` | 客户端源码与运行逻辑事实来源 |
+| `mtk_nut_unlock/` | 客户端源码与运行逻辑事实来源 |
 | `devices.yaml` | 维护端机型目录输入；发行时使用签名后的内嵌目录 |
 | `preloads/` | 明文构建输入，不得进入发行包 |
 | `xingc_sources/` | Xingc 构建输入，不得进入日志或发行包 |
@@ -152,7 +152,7 @@ python tools\smoke_test.py
 
 ```powershell
 .\scripts\build.ps1 -Channel Offline
-python tools\audit_distribution.py dist\nebumtk_unlock_tools.dist
+python tools\audit_distribution.py dist\mtk_nut_unlock.dist
 .\scripts\package-sfx.ps1        # 可选
 ```
 

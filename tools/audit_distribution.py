@@ -13,7 +13,7 @@ from pathlib import Path
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from nebumtk_unlock_tools.core.platform_tools import BUILTIN_PLATFORM_TOOL_SHA256
+from mtk_nut_unlock.core.platform_tools import BUILTIN_PLATFORM_TOOL_SHA256
 
 FORBIDDEN_NAMES = {
     "verify_private.pem",
@@ -42,21 +42,21 @@ FORBIDDEN_ROOT_PATH_PARTS = {"ksu", "kernelsu", "sukisu", "magisk", "resukisu"}
 FORBIDDEN_REMOVED_COMPONENT_PATH_PARTS = {"scrcpy"}
 SOURCE_NAMES = ("verify_private.pem", "verify_public.avbpub", "xingc_vivo.json")
 MANIFEST_NAME = "release-sha256-manifest.json"
-# Compiled from nebumtk_unlock_tools.PROVENANCE_MARK; a build that strips the
+# Compiled from mtk_nut_unlock.PROVENANCE_MARK; a build that strips the
 # notice stops carrying it, and that is a licence violation rather than a taste
 # preference (AGPL 5 requires notices to survive conveyance).
 PROVENANCE_MARKER = b"NEBUMTK-PROVENANCE::AGPL-3.0-only"
-MAIN_EXECUTABLE = "NEBUMTK_UNLOCK_TOOLS.exe"
+MAIN_EXECUTABLE = "MTK_NUT_UNLOCK.exe"
 FILE_ATTRIBUTE_REPARSE_POINT = 0x400
 BASE_REQUIRED_RELEASE_FILES = (
-    "NEBUMTK_UNLOCK_TOOLS.exe",
+    "MTK_NUT_UNLOCK.exe",
     # AGPL 4/6: a conveyed binary ships with its licence and notices.
     "LICENSE",
     "COPYRIGHT",
     "NOTICE.md",
     "platform-tools/adb.exe",
     "platform-tools/fastboot.exe",
-    "nebumtk_unlock_tools/lk/libusb/_platform/_windows/x64/libusb-1.0.dll",
+    "mtk_nut_unlock/lk/libusb/_platform/_windows/x64/libusb-1.0.dll",
     # The reviewed SakiSU host patcher is a required product asset. Nuitka's
     # --include-data-dir silently skips .exe data files, so the build copies
     # this directory explicitly; requiring it here makes a missing patcher a

@@ -9,9 +9,9 @@ import struct
 from hashlib import sha256
 from typing import Any, List, Optional, Tuple, Union
 
-from nebumtk_unlock_tools.lk.vendor.liblk.constants import Pattern
-from nebumtk_unlock_tools.lk.vendor.liblk.exceptions import InvalidLkPartition, NeedleNotFoundException
-from nebumtk_unlock_tools.lk.vendor.liblk.structures.header import ImageHeader, ImageType
+from mtk_nut_unlock.lk.vendor.liblk.constants import Pattern
+from mtk_nut_unlock.lk.vendor.liblk.exceptions import InvalidLkPartition, NeedleNotFoundException
+from mtk_nut_unlock.lk.vendor.liblk.structures.header import ImageHeader, ImageType
 
 
 class LkPartition:
@@ -85,7 +85,7 @@ class LkPartition:
         Returns:
             Tuple of (header_hash, data_hash)
         """
-        from nebumtk_unlock_tools.lk.vendor.liblk.structures.certificate import IMAGE_HASH_ALIGNMENT
+        from mtk_nut_unlock.lk.vendor.liblk.structures.certificate import IMAGE_HASH_ALIGNMENT
 
         header_hash = sha256(bytes(self.header)).digest()
 
@@ -106,8 +106,8 @@ class LkPartition:
         if self.cert2 is None:
             return None
 
-        from nebumtk_unlock_tools.lk.vendor.liblk.exceptions import InvalidCertificate
-        from nebumtk_unlock_tools.lk.vendor.liblk.structures.certificate import Certificate
+        from mtk_nut_unlock.lk.vendor.liblk.exceptions import InvalidCertificate
+        from mtk_nut_unlock.lk.vendor.liblk.structures.certificate import Certificate
 
         try:
             cert = Certificate.from_bytes(self.cert2.data)
@@ -379,7 +379,7 @@ class LkPartition:
         if len(name) > 32:
             raise ValueError(f'Partition name too long: {name}')
 
-        from nebumtk_unlock_tools.lk.vendor.liblk.constants import Magic
+        from mtk_nut_unlock.lk.vendor.liblk.constants import Magic
 
         header = ImageHeader()
         header.magic = Magic.MAGIC

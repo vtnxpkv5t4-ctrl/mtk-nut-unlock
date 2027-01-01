@@ -6,8 +6,8 @@ from dataclasses import dataclass, field
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.core.runner import CommandResult
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.core.runner import CommandResult
 
 
 @dataclass
@@ -22,7 +22,7 @@ class InventoryAdb:
 
 
 def test_inventory_returns_bounded_typed_paired_and_unpaired_entries() -> None:
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     adb = InventoryAdb(
         "lk_a\t/dev/block/sda1\t4096\n"
@@ -68,7 +68,7 @@ def test_inventory_rejects_empty_malformed_duplicate_traversal_and_resolution_fa
     output: str,
     error: str,
 ) -> None:
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     with pytest.raises(VerificationError, match=error):
         PartitionInventory.from_adb(InventoryAdb(output))
@@ -81,7 +81,7 @@ def test_inventory_runs_without_a_pty() -> None:
     started failing on a real device while the backup path kept working.
     """
 
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     adb = InventoryAdb("lk_a\t/dev/block/sda1\t4096\n")
     PartitionInventory.from_adb(adb)
@@ -93,7 +93,7 @@ def test_inventory_runs_without_a_pty() -> None:
 def test_a_malformed_row_names_the_row() -> None:
     """Without the row this failure cannot be diagnosed from a screenshot."""
 
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     with pytest.raises(VerificationError) as excinfo:
         PartitionInventory.from_adb(InventoryAdb("lk_a\t/dev/block/sda1\n"))
@@ -109,7 +109,7 @@ def test_inventory_skips_unresolvable_entries_and_counts_them() -> None:
     skip has to stay visible or the partition simply looks absent.
     """
 
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     adb = InventoryAdb(
         "lk_a\t/dev/block/sda1\t4096\n"
@@ -130,7 +130,7 @@ def test_inventory_command_keeps_diagnostics_out_of_the_data() -> None:
     fields", which is the failure the operator actually reported.
     """
 
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     command = PartitionInventory.INVENTORY_COMMAND
 
@@ -139,7 +139,7 @@ def test_inventory_command_keeps_diagnostics_out_of_the_data() -> None:
 
 
 def test_inventory_rejects_failed_or_oversized_listing() -> None:
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     with pytest.raises(VerificationError, match="inventory command"):
         PartitionInventory.from_adb(InventoryAdb("", returncode=1))
@@ -150,7 +150,7 @@ def test_inventory_rejects_failed_or_oversized_listing() -> None:
 
 
 def test_inventory_does_not_treat_unconfirmed_ab_name_as_a_pair() -> None:
-    from nebumtk_unlock_tools.core.partition import PartitionInventory
+    from mtk_nut_unlock.core.partition import PartitionInventory
 
     inventory = PartitionInventory.from_adb(
         InventoryAdb(

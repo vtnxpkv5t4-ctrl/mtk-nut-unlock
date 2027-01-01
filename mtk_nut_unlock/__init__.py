@@ -1,13 +1,15 @@
 # SPDX-FileCopyrightText: 2026 雾月星辰 & MLXC <github@XingChenRS>
 # SPDX-License-Identifier: AGPL-3.0-only
-"""NEBUMTK Bootloader unlock tools.
+"""MTK NUT Unlock — MediaTek v6 bootloader unlock tools.
 
-Provenance marks live here on purpose. They are part of the licensed work:
-AGPL-3.0-only section 5 requires every notice to stay intact, so a publication
-that strips or rewrites them is not a licensed copy of this program.
+This is a fork of NEBUMTK Unlock Tools (upstream: https://github.com/XingChenRS,
+AGPL-3.0-only). The original provenance marks below are kept on purpose; they
+are part of the licensed work: AGPL-3.0-only section 5 requires every notice to
+stay intact, so a publication that strips or rewrites them is not a licensed
+copy of the program.
 """
 
-__version__ = "2.0.0"
+__version__ = "2.0.0+fork.1"
 __author__ = "雾月星辰 & MLXC"
 __copyright__ = "Copyright (c) 2026 雾月星辰 & MLXC <github@XingChenRS>"
 __license__ = "AGPL-3.0-only"

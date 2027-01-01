@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from nebumtk_unlock_tools.lk.avbkey import private_key_pem_to_avb_blob
+from mtk_nut_unlock.lk.avbkey import private_key_pem_to_avb_blob
 
 SOURCE_DIR = Path(os.environ.get("NEBUMTK_XINGC_SOURCE_DIR", ROOT / "xingc_sources"))
 TARGET_DIR = ROOT / "material" / "xingc"

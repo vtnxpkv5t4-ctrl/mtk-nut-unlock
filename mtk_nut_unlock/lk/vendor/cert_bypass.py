@@ -9,8 +9,8 @@ import logging
 from enum import Enum
 from typing import List
 
-from nebumtk_unlock_tools.lk.vendor.liblk.image import LkImage
-from nebumtk_unlock_tools.lk.vendor.liblk.structures.certificate import Certificate
+from mtk_nut_unlock.lk.vendor.liblk.image import LkImage
+from mtk_nut_unlock.lk.vendor.liblk.structures.certificate import Certificate
 from pyasn1.codec.der.encoder import encode as der_encode
 from pyasn1.type.univ import BitString
 

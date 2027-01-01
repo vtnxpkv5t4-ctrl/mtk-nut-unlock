@@ -13,22 +13,22 @@ from types import SimpleNamespace
 
 import pytest
 
-from nebumtk_unlock_tools.config.store import Settings, SettingsStore
-from nebumtk_unlock_tools.core.device import ConnectedDevice, DeviceDetector
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.core.safety import SafetyChecker
-from nebumtk_unlock_tools.core.platform_tools import (
+from mtk_nut_unlock.config.store import Settings, SettingsStore
+from mtk_nut_unlock.core.device import ConnectedDevice, DeviceDetector
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.core.safety import SafetyChecker
+from mtk_nut_unlock.core.platform_tools import (
     BUILTIN_PLATFORM_TOOL_SHA256,
     find_builtin_platform_tools,
 )
-from nebumtk_unlock_tools.core.slot import SlotManager
-from nebumtk_unlock_tools.core.workspace import WorkspaceManager
-from nebumtk_unlock_tools.flows.base import FlowCallbacks, FlowContext
-from nebumtk_unlock_tools.resources.loader import ResourceLoader
+from mtk_nut_unlock.core.slot import SlotManager
+from mtk_nut_unlock.core.workspace import WorkspaceManager
+from mtk_nut_unlock.flows.base import FlowCallbacks, FlowContext
+from mtk_nut_unlock.resources.loader import ResourceLoader
 
 
 def test_persistent_root_runtime_identifiers_are_absent_from_source() -> None:
-    package = _root() / "nebumtk_unlock_tools"
+    package = _root() / "mtk_nut_unlock"
     forbidden = (
         "Root" + "Runtime",
         "root" + "_runtime",

@@ -7,14 +7,14 @@ from pathlib import Path
 
 import pytest
 
-import nebumtk_unlock_tools.core.fastboot as fastboot_module
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.activity import ActivityKind, WaitTarget
-from nebumtk_unlock_tools.core.adb import AdbClient
-from nebumtk_unlock_tools.core.errors import FlowCancelledError, VerificationError
-from nebumtk_unlock_tools.core.fastboot import FastbootClient
-from nebumtk_unlock_tools.core.runner import CommandResult
-from nebumtk_unlock_tools.flows.base import FlowCallbacks, FlowContext
+import mtk_nut_unlock.core.fastboot as fastboot_module
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.activity import ActivityKind, WaitTarget
+from mtk_nut_unlock.core.adb import AdbClient
+from mtk_nut_unlock.core.errors import FlowCancelledError, VerificationError
+from mtk_nut_unlock.core.fastboot import FastbootClient
+from mtk_nut_unlock.core.runner import CommandResult
+from mtk_nut_unlock.flows.base import FlowCallbacks, FlowContext
 
 
 class RecordingAdb(AdbClient):
@@ -87,7 +87,7 @@ class RecordingFastboot(FastbootClient):
     def flash_lk(self, slot_suffix: str, image: Path) -> None:  # type: ignore[override]
         self.calls.append(("flash_lk", slot_suffix, str(image)))
         if self.fail_flash_suffix == slot_suffix:
-            from nebumtk_unlock_tools.core.errors import FastbootError
+            from mtk_nut_unlock.core.errors import FastbootError
             raise FastbootError(f"flash failed {slot_suffix}")
 
     def reboot(self) -> None:  # type: ignore[override]

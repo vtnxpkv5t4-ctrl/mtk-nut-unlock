@@ -6,8 +6,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from nebumtk_unlock_tools.core.activity import ActivityKind, WaitTarget
-from nebumtk_unlock_tools.gui.reboot_worker import RebootWorker
+from mtk_nut_unlock.core.activity import ActivityKind, WaitTarget
+from mtk_nut_unlock.gui.reboot_worker import RebootWorker
 
 
 def test_reboot_worker_emits_waiting_and_confirmation_events(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -32,7 +32,7 @@ def test_reboot_worker_emits_waiting_and_confirmation_events(monkeypatch: pytest
         def reboot(self, target: str) -> None:
             self.reboot_requests.append(target)
 
-    monkeypatch.setattr("nebumtk_unlock_tools.core.adb.AdbClient", FakeAdb)
+    monkeypatch.setattr("mtk_nut_unlock.core.adb.AdbClient", FakeAdb)
 
     worker.run()
 
@@ -69,9 +69,9 @@ def test_reboot_worker_emits_timeout_only_after_natural_verify_timeout(monkeypat
             pass
 
     times = iter([100.0, 191.0])
-    monkeypatch.setattr("nebumtk_unlock_tools.core.fastboot.FastbootClient", FakeFastboot)
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.reboot_worker.time.monotonic", lambda: next(times))
-    monkeypatch.setattr("nebumtk_unlock_tools.gui.reboot_worker.time.sleep", lambda _seconds: None)
+    monkeypatch.setattr("mtk_nut_unlock.core.fastboot.FastbootClient", FakeFastboot)
+    monkeypatch.setattr("mtk_nut_unlock.gui.reboot_worker.time.monotonic", lambda: next(times))
+    monkeypatch.setattr("mtk_nut_unlock.gui.reboot_worker.time.sleep", lambda _seconds: None)
 
     worker.run()
 

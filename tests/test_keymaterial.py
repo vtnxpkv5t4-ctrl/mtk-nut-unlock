@@ -16,16 +16,16 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools import keymaterial
-from nebumtk_unlock_tools.resources import payload_store
+from mtk_nut_unlock import keymaterial
+from mtk_nut_unlock.resources import payload_store
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_the_access_password_surface_is_gone() -> None:
-    assert importlib.util.find_spec("nebumtk_unlock_tools.security") is None
+    assert importlib.util.find_spec("mtk_nut_unlock.security") is None
 
-    from nebumtk_unlock_tools import app
+    from mtk_nut_unlock import app
 
     for name in (
         "request_access_password",
@@ -33,7 +33,7 @@ def test_the_access_password_surface_is_gone() -> None:
     ):
         assert not hasattr(app, name)
 
-    entry = (ROOT / "nebumtk_unlock_tools" / "app.py").read_text(encoding="utf-8")
+    entry = (ROOT / "mtk_nut_unlock" / "app.py").read_text(encoding="utf-8")
     assert "访问密码" not in entry
     assert "unlock_access_password" not in entry
 
@@ -126,7 +126,7 @@ def test_payload_store_reports_an_unknown_payload(tmp_path: Path) -> None:
 def test_xingc_material_is_read_as_plaintext_files(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from nebumtk_unlock_tools.lk import keys
+    from mtk_nut_unlock.lk import keys
 
     monkeypatch.setenv(keymaterial.MATERIAL_ROOT_ENV, str(tmp_path))
     xingc = tmp_path / "xingc"

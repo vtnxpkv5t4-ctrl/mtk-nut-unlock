@@ -1,4 +1,4 @@
-# NEBUMTK Offline Utility — Project State
+# MTK NUT Unlock (fork of NEBUMTK) — Project State
 
 Compact authoritative handoff. Replace stale facts rather than appending a log.
 Last reconciled: 2026-11-04 (open-source conversion).
@@ -23,7 +23,7 @@ Last reconciled: 2026-11-04 (open-source conversion).
 ## Architecture
 
 ```text
-nebumtk_unlock_tools.__main__ -> app.main()
+mtk_nut_unlock.__main__ -> app.main()
   -> gui.main_window.MainWindow
   -> QThread workers
   -> flows.factory.create_flow()  (flow_kind -> a typed flow)
@@ -80,7 +80,7 @@ python -m pytest -q  ->  623 passed,  5 skipped      (baseline2-sealed，转换�
 python -m pytest -q tests --basetemp=<project-local-temp>
 .\scripts\clean.ps1
 .\scripts\build.ps1 -Channel Offline
-python tools\audit_distribution.py dist\nebumtk_unlock_tools.dist
+python tools\audit_distribution.py dist\mtk_nut_unlock.dist
 .\scripts\package-sfx.ps1        # 可选
 ```
 

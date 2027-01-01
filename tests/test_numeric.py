@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import VerificationError
+from mtk_nut_unlock.core.errors import VerificationError
 
 
 def test_bounded_uint64_decimal_accepts_zero_and_maximum() -> None:
-    from nebumtk_unlock_tools.core.numeric import parse_bounded_uint64_decimal
+    from mtk_nut_unlock.core.numeric import parse_bounded_uint64_decimal
 
     assert parse_bounded_uint64_decimal("0", error_message="invalid size") == 0
     assert (
@@ -32,7 +32,7 @@ def test_bounded_uint64_decimal_accepts_zero_and_maximum() -> None:
     ids=["empty", "negative", "non-ascii", "overflow", "5000-digits"],
 )
 def test_bounded_uint64_decimal_rejects_non_ascii_or_out_of_range(raw: str) -> None:
-    from nebumtk_unlock_tools.core.numeric import parse_bounded_uint64_decimal
+    from mtk_nut_unlock.core.numeric import parse_bounded_uint64_decimal
 
     with pytest.raises(VerificationError, match="invalid size"):
         parse_bounded_uint64_decimal(raw, error_message="invalid size")

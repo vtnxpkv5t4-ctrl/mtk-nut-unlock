@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from nebumtk_unlock_tools.core.vivo_wipe_misc import (
+from mtk_nut_unlock.core.vivo_wipe_misc import (
     rewrite_vivo_wipe_misc_target,
     validate_vivo_wipe_misc,
 )

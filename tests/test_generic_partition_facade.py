@@ -8,12 +8,12 @@ import ast
 
 import pytest
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.operation_files import snapshot_regular_file
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.operation_files import snapshot_regular_file
 
 
 def test_generic_partition_recursive_import_closure_excludes_protected_domains() -> None:
-    package = Path(__file__).parents[1] / "nebumtk_unlock_tools"
+    package = Path(__file__).parents[1] / "mtk_nut_unlock"
     pending = ["flows.generic_partition"]
     visited: set[str] = set()
     forbidden = ("online", "resources", "lk", "preload", "ubl", "xingc")
@@ -32,16 +32,16 @@ def test_generic_partition_recursive_import_closure_excludes_protected_domains()
                 base = package_parts[: len(package_parts) - node.level + 1]
                 target = ".".join(base + ((node.module or "").split(".") if node.module else []))
             elif isinstance(node, ast.ImportFrom) and (node.module or "").startswith(
-                "nebumtk_unlock_tools."
+                "mtk_nut_unlock."
             ):
-                target = (node.module or "").removeprefix("nebumtk_unlock_tools.")
+                target = (node.module or "").removeprefix("mtk_nut_unlock.")
             if target:
                 if target and package.joinpath(*target.split(".")).with_suffix(".py").is_file():
                     pending.append(target)
             if isinstance(node, ast.Import):
                 for alias in node.names:
-                    if alias.name.startswith("nebumtk_unlock_tools."):
-                        imported = alias.name.removeprefix("nebumtk_unlock_tools.")
+                    if alias.name.startswith("mtk_nut_unlock."):
+                        imported = alias.name.removeprefix("mtk_nut_unlock.")
                         if package.joinpath(*imported.split(".")).with_suffix(".py").is_file():
                             pending.append(imported)
 
@@ -73,8 +73,8 @@ def test_generic_inventory_facade_selects_explicit_provider_and_returns_typed_re
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import generic_partition as module
-    from nebumtk_unlock_tools.flows.generic_partition import (
+    from mtk_nut_unlock.flows import generic_partition as module
+    from mtk_nut_unlock.flows.generic_partition import (
         GenericPartitionFacade,
         InventoryRequest,
     )
@@ -130,8 +130,8 @@ def test_generic_inventory_facade_selects_explicit_provider_and_returns_typed_re
 
 
 def test_checklist_write_requires_a_selected_image() -> None:
-    from nebumtk_unlock_tools.core.errors import VerificationError
-    from nebumtk_unlock_tools.core.partition_checklist import ChecklistItem
+    from mtk_nut_unlock.core.errors import VerificationError
+    from mtk_nut_unlock.core.partition_checklist import ChecklistItem
 
     with pytest.raises(VerificationError, match="需要先选择镜像"):
         ChecklistItem(partition="lk_a", action="write")
@@ -140,8 +140,8 @@ def test_checklist_write_requires_a_selected_image() -> None:
 def test_checklist_request_rejects_actions_the_transport_cannot_do(tmp_path: Path) -> None:
     """ADB cannot erase and Fastboot cannot read; the list must not pretend."""
 
-    from nebumtk_unlock_tools.core.partition_checklist import ChecklistItem
-    from nebumtk_unlock_tools.flows.generic_partition import ChecklistRequest
+    from mtk_nut_unlock.core.partition_checklist import ChecklistItem
+    from mtk_nut_unlock.flows.generic_partition import ChecklistRequest
 
     device = SimpleNamespace(serial="SERIAL", slot_suffix="_a")
     profile = SimpleNamespace(key="model")
@@ -157,12 +157,12 @@ def test_checklist_request_rejects_actions_the_transport_cannot_do(tmp_path: Pat
 
 
 def test_fastboot_checklist_honors_cancellation(tmp_path: Path, monkeypatch) -> None:
-    from nebumtk_unlock_tools.core import fastboot as fastboot_module
-    from nebumtk_unlock_tools.core.errors import FlowCancelledError
-    from nebumtk_unlock_tools.core.partition_checklist import ChecklistItem
-    from nebumtk_unlock_tools.core.runner import CommandResult
-    from nebumtk_unlock_tools.flows import generic_partition as module
-    from nebumtk_unlock_tools.flows.generic_partition import (
+    from mtk_nut_unlock.core import fastboot as fastboot_module
+    from mtk_nut_unlock.core.errors import FlowCancelledError
+    from mtk_nut_unlock.core.partition_checklist import ChecklistItem
+    from mtk_nut_unlock.core.runner import CommandResult
+    from mtk_nut_unlock.flows import generic_partition as module
+    from mtk_nut_unlock.flows.generic_partition import (
         ChecklistRequest,
         GenericPartitionFacade,
     )

@@ -17,7 +17,7 @@ device challenge, HKDF/AES-GCM grant — but the material lives on disk:
 
 Nothing here is a secret of the repository: an operator builds this store from
 their own payloads with ``tools/embed_preloads.py``. A missing store raises
-:class:`~nebumtk_unlock_tools.keymaterial.MaterialError` naming the path.
+:class:`~mtk_nut_unlock.keymaterial.MaterialError` naming the path.
 """
 
 from __future__ import annotations

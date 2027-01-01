@@ -12,10 +12,10 @@ $ErrorActionPreference = "Stop"
 $ProjectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $DistRoot = [System.IO.Path]::GetFullPath((Join-Path $ProjectRoot "dist"))
 if (-not $DistributionRoot) {
-    $DistributionRoot = Join-Path $DistRoot "nebumtk_unlock_tools.dist"
+    $DistributionRoot = Join-Path $DistRoot "mtk_nut_unlock.dist"
 }
 if (-not $OutputPath) {
-    $OutputPath = Join-Path $DistRoot "NEBUMTK_OFFLINE_SFX.exe"
+    $OutputPath = Join-Path $DistRoot "MTK_NUT_UNLOCK_OFFLINE_SFX.exe"
 }
 $DistributionRoot = [System.IO.Path]::GetFullPath($DistributionRoot)
 $OutputPath = [System.IO.Path]::GetFullPath($OutputPath)
@@ -76,7 +76,7 @@ if (-not (Test-Path -LiteralPath $Rar)) {
 }
 
 foreach ($Required in @(
-    "NEBUMTK_UNLOCK_TOOLS.exe",
+    "MTK_NUT_UNLOCK.exe",
     "release-sha256-manifest.json",
     "platform-tools\adb.exe",
     "platform-tools\fastboot.exe"
@@ -112,9 +112,9 @@ $ReplacementBackup = Join-Path $OutputDirectory (
 )
 $SfxComment = @"
 ;The comment below contains SFX script commands
-Title=NEBUMTK Unlock Tools
+Title=MTK NUT Unlock
 TempMode
-Setup=NEBUMTK_UNLOCK_TOOLS.exe
+Setup=MTK_NUT_UNLOCK.exe
 Silent=1
 Overwrite=1
 "@

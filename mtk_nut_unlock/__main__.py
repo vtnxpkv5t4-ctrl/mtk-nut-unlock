@@ -16,7 +16,7 @@ import sys
 
 
 def _print_license() -> int:
-    import nebumtk_unlock_tools as nut
+    import mtk_nut_unlock as nut
 
     print(nut.license_notice())
     print()
@@ -31,11 +31,11 @@ def main() -> int:
     if args and args[0] in {"--license", "-l", "--licence"}:
         return _print_license()
     if args and args[0] in {"--version", "-v"}:
-        import nebumtk_unlock_tools as nut
+        import mtk_nut_unlock as nut
 
         print(f"{nut.__version__} ({nut.__license__})")
         return 0
-    from nebumtk_unlock_tools.app import main as run_app
+    from mtk_nut_unlock.app import main as run_app
 
     return run_app()
 

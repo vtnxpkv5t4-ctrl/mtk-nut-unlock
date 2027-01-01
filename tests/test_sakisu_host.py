@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import VerificationError
+from mtk_nut_unlock.core.errors import VerificationError
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -23,12 +23,12 @@ REVIEWED_BUILD = (
 
 
 def test_reviewed_windows_host_identity_and_interface_are_exact() -> None:
-    from nebumtk_unlock_tools.sakisu.host_importer import (
+    from mtk_nut_unlock.sakisu.host_importer import (
         OFFICIAL_WINDOWS_HOST,
         load_imported_host_patcher,
     )
 
-    from nebumtk_unlock_tools.sakisu.locations import (
+    from mtk_nut_unlock.sakisu.locations import (
         ASSET_HOST,
         missing_assets_message,
         sakisu_dir,
@@ -57,7 +57,7 @@ def test_reviewed_windows_host_identity_and_interface_are_exact() -> None:
 def test_import_reviewed_windows_host_writes_only_exact_public_assets(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.host_importer import (
+    from mtk_nut_unlock.sakisu.host_importer import (
         import_reviewed_host_patcher,
         load_imported_host_patcher,
     )
@@ -86,9 +86,9 @@ def test_windows_host_loader_rejects_every_asset_mutation(
     tmp_path: Path,
     mutation: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.host_importer import load_imported_host_patcher
+    from mtk_nut_unlock.sakisu.host_importer import load_imported_host_patcher
 
-    from nebumtk_unlock_tools.sakisu.locations import (
+    from mtk_nut_unlock.sakisu.locations import (
         ASSET_HOST,
         missing_assets_message,
         sakisu_dir,

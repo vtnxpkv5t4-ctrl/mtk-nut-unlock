@@ -97,7 +97,7 @@ def main() -> int:
             from PySide6.QtWidgets import QApplication, QMessageBox
 
             app = QApplication.instance() or QApplication(sys.argv)
-            QMessageBox.critical(None, "NEBUMTK", "程序初始化失败")
+            QMessageBox.critical(None, "MTK NUT Unlock", "程序初始化失败")
         except Exception:
             pass
         return 1

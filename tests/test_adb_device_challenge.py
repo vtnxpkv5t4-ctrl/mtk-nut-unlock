@@ -7,8 +7,8 @@ import sys
 
 import pytest
 
-from nebumtk_unlock_tools.core.adb import AdbClient
-from nebumtk_unlock_tools.core.errors import AdbError
+from mtk_nut_unlock.core.adb import AdbClient
+from mtk_nut_unlock.core.errors import AdbError
 
 
 def _replace_adb_process(
@@ -24,7 +24,7 @@ def _replace_adb_process(
         )
 
     monkeypatch.setattr(
-        "nebumtk_unlock_tools.core.adb.subprocess.Popen",
+        "mtk_nut_unlock.core.adb.subprocess.Popen",
         launch,
     )
 

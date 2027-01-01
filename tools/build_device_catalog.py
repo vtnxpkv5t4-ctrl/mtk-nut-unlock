@@ -23,8 +23,8 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from nebumtk_unlock_tools.build_profile import CLIENT_VERSION
-from nebumtk_unlock_tools.resources.catalog import (
+from mtk_nut_unlock.build_profile import CLIENT_VERSION
+from mtk_nut_unlock.resources.catalog import (
     CATALOG_SCHEMA,
     PACK_AAD,
     PACK_SCHEMA,
@@ -32,15 +32,15 @@ from nebumtk_unlock_tools.resources.catalog import (
     canonical_json,
     verify_pack,
 )
-from nebumtk_unlock_tools.resources.offline_catalog import PRELOAD_KEY_AAD_PREFIX
+from mtk_nut_unlock.resources.offline_catalog import PRELOAD_KEY_AAD_PREFIX
 
 SOURCE = ROOT / "devices.yaml"
-OUTPUT = ROOT / "nebumtk_unlock_tools" / "resources" / "embedded_catalog.py"
+OUTPUT = ROOT / "mtk_nut_unlock" / "resources" / "embedded_catalog.py"
 DEFAULT_KEY = ROOT / "local-dev" / "catalog_signing_private.pem"
 DEFAULT_CONTENT_KEY = ROOT / "local-dev" / "catalog_content_key.bin"
 DEFAULT_PRELOAD_KEY = ROOT / "local-dev" / "catalog_preload_key.bin"
 # Runtime material root. The pack key is a local file, not a password-derived
-# envelope: src/nebumtk_unlock_tools/resources/offline_catalog.py reads it here.
+# envelope: src/mtk_nut_unlock/resources/offline_catalog.py reads it here.
 MATERIAL_PRELOAD_KEY = ROOT / "material" / "preload-pack.key"
 
 
@@ -360,11 +360,11 @@ def verify_existing() -> None:
             f"local preload-pack key must be 32 bytes: {MATERIAL_PRELOAD_KEY}"
         )
     public_raw = __import__(
-        "nebumtk_unlock_tools.resources.catalog",
+        "mtk_nut_unlock.resources.catalog",
         fromlist=["b64u_decode"],
     ).b64u_decode(str(namespace["PUBLIC_KEY_B64"]))
     content_key = __import__(
-        "nebumtk_unlock_tools.resources.catalog",
+        "mtk_nut_unlock.resources.catalog",
         fromlist=["b64u_decode"],
     ).b64u_decode(str(namespace["CONTENT_KEY_B64"]))
     pack = base64.b85decode(

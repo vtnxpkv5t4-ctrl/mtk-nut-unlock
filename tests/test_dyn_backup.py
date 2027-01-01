@@ -6,7 +6,7 @@ import hashlib
 from pathlib import Path
 from types import SimpleNamespace
 
-from nebumtk_unlock_tools.core.dyn_backup import (
+from mtk_nut_unlock.core.dyn_backup import (
     DYN_REMOTE_DIRECTORY,
     capture_dyn_backup,
     restore_dyn_backup,

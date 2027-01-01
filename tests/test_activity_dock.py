@@ -25,7 +25,7 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QMessageBox
 
-from nebumtk_unlock_tools.gui.main_window import MainWindow
+from mtk_nut_unlock.gui.main_window import MainWindow
 
 ROOT = Path(__file__).resolve().parents[1]
 

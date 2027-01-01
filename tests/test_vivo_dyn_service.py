@@ -13,17 +13,17 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtWidgets import QApplication
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.device import ConnectedDevice, DeviceProfile
-from nebumtk_unlock_tools.core.errors import FlowCancelledError
-from nebumtk_unlock_tools.flows.base import FlowCallbacks
-from nebumtk_unlock_tools.flows.vivo_dyn import (
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.device import ConnectedDevice, DeviceProfile
+from mtk_nut_unlock.core.errors import FlowCancelledError
+from mtk_nut_unlock.flows.base import FlowCallbacks
+from mtk_nut_unlock.flows.vivo_dyn import (
     DynCaptureRequest,
     DynRestoreRequest,
     VivoDynFacade,
 )
-from nebumtk_unlock_tools.gui.vivo_dyn_worker import VivoDynWorker
-from nebumtk_unlock_tools.core.operation_files import snapshot_regular_file
+from mtk_nut_unlock.gui.vivo_dyn_worker import VivoDynWorker
+from mtk_nut_unlock.core.operation_files import snapshot_regular_file
 
 
 def _profile() -> DeviceProfile:
@@ -62,7 +62,7 @@ def test_dyn_facade_capture_prefers_profile_su_and_zero_protected_operations(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     calls: list[tuple[str, object]] = []
     monkeypatch.setattr(module.EnvChecker, "validate_adb", lambda _self: SimpleNamespace(adb="adb"))
@@ -102,7 +102,7 @@ def test_dyn_facade_restore_loads_selected_manifest_before_existing_su_restore(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     selected = tmp_path / "selected-backup"
     selected.mkdir()
@@ -214,7 +214,7 @@ def test_dyn_facade_cancellation_precedes_adb_or_probe_side_effects(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     effects: list[str] = []
     monkeypatch.setattr(
@@ -239,7 +239,7 @@ def test_dyn_facade_rechecks_cancellation_after_environment_before_adb(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     cancelled = {"value": False}
     effects: list[str] = []
@@ -270,7 +270,7 @@ def test_dyn_facade_adb_inherits_worker_cancellation(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     cancelled = lambda: False
     captured: list[object] = []
@@ -303,7 +303,7 @@ def test_dyn_facade_cancelled_by_capture_helper_never_publishes(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     cancelled = {"value": False}
     effects: list[str] = []
@@ -338,7 +338,7 @@ def test_dyn_facade_cancelled_by_manifest_load_never_starts_remote_restore(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     selected = tmp_path / "selected-backup"
     selected.mkdir()
@@ -400,7 +400,7 @@ def test_typed_dyn_worker_cancellation_during_facade_suppresses_success(
 def test_dyn_restore_request_requires_confirmed_manifest_snapshot(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.core.operation_files import snapshot_regular_file
+    from mtk_nut_unlock.core.operation_files import snapshot_regular_file
 
     selected = tmp_path / "selected"
     selected.mkdir()
@@ -418,7 +418,7 @@ def test_dyn_facade_falls_back_from_profile_to_global_su_before_custom(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     profile = _profile()
     profile.resources["su_path"] = "/vendor/bin/profile-su"
@@ -453,7 +453,7 @@ def test_dyn_test_mode_skips_only_profile_identity_check(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     identity_checks: list[bool] = []
     monkeypatch.setattr(
@@ -499,7 +499,7 @@ def test_dyn_facade_uses_custom_su_only_as_test_mode_last_resort(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     profile = _profile()
     profile.resources["su_path"] = "/vendor/bin/profile-su"
@@ -531,7 +531,7 @@ def test_invalid_custom_su_does_not_block_working_global_su(
     tmp_path: Path,
     monkeypatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import vivo_dyn as module
+    from mtk_nut_unlock.flows import vivo_dyn as module
 
     probes: list[str] = []
     monkeypatch.setattr(module.EnvChecker, "validate_adb", lambda _self: SimpleNamespace(adb="adb"))

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.core.vivo_wipe_misc import (
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.core.vivo_wipe_misc import (
     BCB_OFFSET,
     BCB_SIZE,
     VIVO_WIPE_MISC_SIZE,

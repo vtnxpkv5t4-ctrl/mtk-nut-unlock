@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import nebumtk_unlock_tools as nut  # noqa: E402
+import mtk_nut_unlock as nut  # noqa: E402
 
 COPYRIGHT_LINE = "# SPDX-FileCopyrightText: 2026 雾月星辰 & MLXC <github@XingChenRS>"
 LICENSE_LINE = "# SPDX-License-Identifier: AGPL-3.0-only"
@@ -48,10 +48,10 @@ SKIP_PARTS = {
     "local-dev",
     ".private",
     "native/preload_wrapper/vendor",
-    "nebumtk_unlock_tools/lk/vendor",
+    "mtk_nut_unlock/lk/vendor",
     "platform-tools",
 }
-SKIP_FILES = {"nebumtk_unlock_tools/resources/embedded_catalog.py"}
+SKIP_FILES = {"mtk_nut_unlock/resources/embedded_catalog.py"}
 
 # Distinctive literals a copy is very unlikely to reproduce by accident. They are
 # searched verbatim, so renaming a module does not hide a lifted file.
@@ -80,7 +80,7 @@ def _skipped(relative: Path) -> bool:
 
 def _first_party_python(root: Path) -> list[Path]:
     candidates: list[Path] = []
-    for pattern in ("nebumtk_unlock_tools/**/*.py", "tools/*.py", "tests/*.py"):
+    for pattern in ("mtk_nut_unlock/**/*.py", "tools/*.py", "tests/*.py"):
         for path in sorted(root.glob(pattern)):
             if not _skipped(path.relative_to(root)):
                 candidates.append(path)
@@ -97,7 +97,7 @@ def audit_self(root: Path) -> list[str]:
         if LICENSE_LINE not in head:
             violations.append(f"missing licence header: {path.relative_to(root)}")
 
-    package = root / "nebumtk_unlock_tools" / "__init__.py"
+    package = root / "mtk_nut_unlock" / "__init__.py"
     try:
         source = package.read_text(encoding="utf-8")
     except OSError:

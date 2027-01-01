@@ -12,7 +12,7 @@ from pyasn1.codec.der import encoder as der_encoder
 from pyasn1.error import PyAsn1Error
 from pyasn1.type.univ import BitString
 
-from nebumtk_unlock_tools.lk.vendor.liblk.exceptions import InvalidCertificate
+from mtk_nut_unlock.lk.vendor.liblk.exceptions import InvalidCertificate
 
 IMAGE_HASH_ALIGNMENT = 16
 IMAGE_HASH_INDEX = 10

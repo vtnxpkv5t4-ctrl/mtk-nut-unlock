@@ -13,16 +13,16 @@ from unittest.mock import ANY
 
 import pytest
 
-from nebumtk_unlock_tools.sakisu.locations import (
+from mtk_nut_unlock.sakisu.locations import (
     ASSET_HOST,
     missing_assets_message,
     sakisu_dir,
 )
 
-from nebumtk_unlock_tools.core.errors import FlowCancelledError, VerificationError
-from nebumtk_unlock_tools.core.adb import AdbClient
-from nebumtk_unlock_tools.core.operation_files import VerifiedFileSnapshot, snapshot_regular_file
-from nebumtk_unlock_tools.core.runner import CommandResult
+from mtk_nut_unlock.core.errors import FlowCancelledError, VerificationError
+from mtk_nut_unlock.core.adb import AdbClient
+from mtk_nut_unlock.core.operation_files import VerifiedFileSnapshot, snapshot_regular_file
+from mtk_nut_unlock.core.runner import CommandResult
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -166,7 +166,7 @@ def test_classifier_distinguishes_all_four_classes(
     entries: list[tuple[str, bytes, int]],
     expected: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.boot_image import classify_boot_image
+    from mtk_nut_unlock.sakisu.boot_image import classify_boot_image
 
     path = _write(tmp_path / f"{name}.img", _boot(entries))
 
@@ -174,7 +174,7 @@ def test_classifier_distinguishes_all_four_classes(
 
 
 def test_classifier_rejects_vendor_boot_even_when_header_looks_like_boot(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu.boot_image import classify_boot_image
+    from mtk_nut_unlock.sakisu.boot_image import classify_boot_image
 
     path = _write(tmp_path / "vendor_boot.img", _boot(STOCK_ENTRIES))
     with pytest.raises(VerificationError, match="vendor_boot"):
@@ -182,7 +182,7 @@ def test_classifier_rejects_vendor_boot_even_when_header_looks_like_boot(tmp_pat
 
 
 def test_verifier_accepts_changed_coherent_generic_sakisu_candidate(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu.boot_image import (
+    from mtk_nut_unlock.sakisu.boot_image import (
         VerifiedPatchCandidate,
         verify_patch_candidate,
     )
@@ -229,7 +229,7 @@ def test_verifier_rejects_unsafe_candidate(
     candidate,
     pattern: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.boot_image import verify_patch_candidate
+    from mtk_nut_unlock.sakisu.boot_image import verify_patch_candidate
 
     source_bytes = _boot(STOCK_ENTRIES)
     source = _write(tmp_path / "source.img", source_bytes)
@@ -326,7 +326,7 @@ def test_verifier_rejects_noncanonical_or_non_aarch64_payloads(
     entries: list[tuple[str, bytes, int]],
     pattern: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.boot_image import verify_patch_candidate
+    from mtk_nut_unlock.sakisu.boot_image import verify_patch_candidate
 
     source = _write(tmp_path / "source.img", _boot(STOCK_ENTRIES))
     candidate = _write(tmp_path / f"{case}.img", _boot(entries))
@@ -386,7 +386,7 @@ def _snapshot(path: Path, data: bytes) -> VerifiedFileSnapshot:
 
 
 def _patch_inputs(tmp_path: Path, *, source_entries=STOCK_ENTRIES):
-    from nebumtk_unlock_tools.sakisu import (
+    from mtk_nut_unlock.sakisu import (
         ManualKmiSelection,
         authorize_patch_source,
         load_imported_patcher,
@@ -415,8 +415,8 @@ def _patch_inputs(tmp_path: Path, *, source_entries=STOCK_ENTRIES):
 def test_windows_host_patcher_runs_locally_with_exact_argv_and_no_device(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import load_imported_host_patcher
-    from nebumtk_unlock_tools.sakisu.host_patcher import WindowsHostPatcher
+    from mtk_nut_unlock.sakisu import load_imported_host_patcher
+    from mtk_nut_unlock.sakisu.host_patcher import WindowsHostPatcher
 
     _android, source, authorization, selection = _patch_inputs(tmp_path)
     host, _manifest = load_imported_host_patcher(PROJECT_ROOT)
@@ -472,8 +472,8 @@ def test_windows_host_patcher_failure_never_publishes_and_always_cleans(
     tmp_path: Path,
     failure: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import load_imported_host_patcher
-    from nebumtk_unlock_tools.sakisu.host_patcher import WindowsHostPatcher
+    from mtk_nut_unlock.sakisu import load_imported_host_patcher
+    from mtk_nut_unlock.sakisu.host_patcher import WindowsHostPatcher
 
     _android, source, authorization, selection = _patch_inputs(tmp_path)
     host, _manifest = load_imported_host_patcher(PROJECT_ROOT)
@@ -506,7 +506,7 @@ def test_windows_host_patcher_failure_never_publishes_and_always_cleans(
 def test_windows_host_patcher_rejects_unreviewed_executable_before_launch(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.host_patcher import WindowsHostPatcher
+    from mtk_nut_unlock.sakisu.host_patcher import WindowsHostPatcher
 
     _android, source, authorization, selection = _patch_inputs(tmp_path)
     host = _snapshot(tmp_path / "unreviewed.exe", b"MZ unreviewed executable")
@@ -534,8 +534,8 @@ def test_android_patcher_passes_each_confirmed_official_kmi_as_exact_argv(
     tmp_path: Path,
     kmi: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import ManualKmiSelection
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu import ManualKmiSelection
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     candidate = _boot(SAKISU_ENTRIES)
     patcher, source, authorization, _selection = _patch_inputs(tmp_path)
@@ -610,12 +610,12 @@ def test_android_patcher_passes_each_confirmed_official_kmi_as_exact_argv(
 def test_android_patcher_accepts_confirmed_manual_kmi_for_boot_without_paired_image(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import (
+    from mtk_nut_unlock.sakisu import (
         ManualKmiSelection,
         authorize_patch_source,
         load_imported_patcher,
     )
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, _manifest = load_imported_patcher(PROJECT_ROOT)
     source = _snapshot(tmp_path / "boot.img", _boot(STOCK_ENTRIES))
@@ -646,7 +646,7 @@ def test_android_patcher_accepts_confirmed_manual_kmi_for_boot_without_paired_im
 def test_android_patcher_rejects_self_consistent_nonofficial_patcher_before_adb(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     _official_patcher, source, authorization, selection = _patch_inputs(tmp_path)
     patcher = _snapshot(tmp_path / "patcher", b"\x7fELF self-consistent generic patcher")
@@ -668,7 +668,7 @@ def test_android_patcher_rejects_self_consistent_nonofficial_patcher_before_adb(
 
 @pytest.mark.parametrize("failure", ["nonzero", "missing", "oversized", "cancelled"])
 def test_android_patcher_failure_and_cancellation_always_cleanup(tmp_path: Path, failure: str) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, source, authorization, selection = _patch_inputs(tmp_path)
     candidate = _boot(SAKISU_ENTRIES)
@@ -706,7 +706,7 @@ def test_android_patcher_rejects_destination_aliases_before_adb(
     tmp_path: Path,
     alias_kind: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, source, authorization, selection = _patch_inputs(tmp_path)
     if alias_kind == "source":
@@ -748,7 +748,7 @@ def test_cleanup_failure_preserves_existing_destination_and_removes_pending(
     tmp_path: Path,
     cleanup_mode: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, source, authorization, selection = _patch_inputs(tmp_path)
     destination = tmp_path / "candidate.img"
@@ -776,7 +776,7 @@ def test_cleanup_failure_preserves_existing_destination_and_removes_pending(
 
 
 def test_cleanup_exception_does_not_mask_primary_patch_failure(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, source, authorization, selection = _patch_inputs(tmp_path)
     adb = FakeAdb(
@@ -801,7 +801,7 @@ def test_cleanup_exception_does_not_mask_primary_patch_failure(tmp_path: Path) -
 
 
 def test_invalid_pulled_candidate_is_not_published(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, source, authorization, selection = _patch_inputs(tmp_path)
     destination = tmp_path / "candidate.img"
@@ -858,7 +858,7 @@ def test_missing_or_untyped_manual_kmi_fails_before_any_adb(
     selection: object,
     pattern: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, source, authorization, _selection = _patch_inputs(tmp_path)
     adb = FakeAdb(_boot(SAKISU_ENTRIES))
@@ -893,8 +893,8 @@ def test_invalid_or_unconfirmed_manual_kmi_fails_before_any_adb(
     confirmed: object,
     pattern: str,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import ManualKmiSelection
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu import ManualKmiSelection
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, source, authorization, _selection = _patch_inputs(tmp_path)
     adb = FakeAdb(_boot(SAKISU_ENTRIES))
@@ -917,7 +917,7 @@ def test_invalid_or_unconfirmed_manual_kmi_fails_before_any_adb(
 
 
 def test_cross_image_kmi_evidence_api_is_no_longer_reachable() -> None:
-    import nebumtk_unlock_tools.sakisu as sakisu
+    import mtk_nut_unlock.sakisu as sakisu
 
     for removed in ("KmiEvidence", "KmiEvidenceKind", "derive_kmi_evidence"):
         with pytest.raises(AttributeError):
@@ -927,7 +927,7 @@ def test_cross_image_kmi_evidence_api_is_no_longer_reachable() -> None:
 def test_push_cancellation_still_runs_remote_cleanup_and_preserves_destination(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     class CancellingPushAdb(FakeAdb):
         def push(self, local: Path, remote: str, **kwargs) -> None:
@@ -961,7 +961,7 @@ def test_push_cancellation_still_runs_remote_cleanup_and_preserves_destination(
 
 
 def test_nonstock_authorization_requires_confirmation_and_preserved_rollback(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu import authorize_patch_source
+    from mtk_nut_unlock.sakisu import authorize_patch_source
 
     source = _snapshot(tmp_path / "source.img", _boot(RESUKISU_ENTRIES))
     with pytest.raises(VerificationError, match="confirmation"):
@@ -991,12 +991,12 @@ def test_nonstock_authorization_requires_confirmation_and_preserved_rollback(tmp
 
 
 def test_nonstock_rollback_must_remain_a_distinct_preserved_snapshot(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu import (
+    from mtk_nut_unlock.sakisu import (
         ManualKmiSelection,
         authorize_patch_source,
         load_imported_patcher,
     )
-    from nebumtk_unlock_tools.sakisu.device_patcher import AndroidDevicePatcher
+    from mtk_nut_unlock.sakisu.device_patcher import AndroidDevicePatcher
 
     patcher, _manifest = load_imported_patcher(PROJECT_ROOT)
     source = _snapshot(tmp_path / "source.img", _boot(RESUKISU_ENTRIES))
@@ -1033,7 +1033,7 @@ def test_nonstock_rollback_must_remain_a_distinct_preserved_snapshot(tmp_path: P
 
 
 def test_receipt_contains_hashes_classification_and_public_tool_identity_only(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu import (
+    from mtk_nut_unlock.sakisu import (
         build_patch_receipt,
         load_patch_receipt,
         write_patch_receipt,
@@ -1072,7 +1072,7 @@ def test_receipt_contains_hashes_classification_and_public_tool_identity_only(tm
 
 
 def test_receipt_writer_rejects_arbitrary_or_mutated_input(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu import build_patch_receipt, write_patch_receipt
+    from mtk_nut_unlock.sakisu import build_patch_receipt, write_patch_receipt
 
     with pytest.raises(VerificationError, match="typed"):
         write_patch_receipt(tmp_path / "receipt.json", {"schema_version": 1})
@@ -1091,7 +1091,7 @@ def test_receipt_writer_rejects_arbitrary_or_mutated_input(tmp_path: Path) -> No
 def test_receipt_rejects_unconfirmed_or_nonmanual_kmi_schema(tmp_path: Path) -> None:
     from dataclasses import replace
 
-    from nebumtk_unlock_tools.sakisu import (
+    from mtk_nut_unlock.sakisu import (
         ManualKmiSelection,
         build_patch_receipt,
     )
@@ -1118,7 +1118,7 @@ def test_receipt_rejects_unconfirmed_or_nonmanual_kmi_schema(tmp_path: Path) -> 
 
 
 def test_receipt_builder_rejects_self_consistent_nonboot_output(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.sakisu import build_patch_receipt
+    from mtk_nut_unlock.sakisu import build_patch_receipt
 
     _patcher, _source, authorization, selection = _patch_inputs(tmp_path)
     output = _snapshot(tmp_path / "candidate.img", b"self-consistent garbage")
@@ -1147,7 +1147,7 @@ def test_patch_receipt_rejects_python_bool_coercion_and_equal_hashes(
 ) -> None:
     from dataclasses import replace
 
-    from nebumtk_unlock_tools.sakisu import build_patch_receipt
+    from mtk_nut_unlock.sakisu import build_patch_receipt
 
     _patcher, _source, authorization, selection = _patch_inputs(tmp_path)
     output = _snapshot(tmp_path / "candidate.img", _boot(SAKISU_ENTRIES))
@@ -1178,7 +1178,7 @@ def test_patch_receipt_json_loader_is_strict(
     mutation: tuple[str, str, object],
     pattern: str,
 ) -> None:
-    import nebumtk_unlock_tools.sakisu as sakisu
+    import mtk_nut_unlock.sakisu as sakisu
 
     _patcher, _source, authorization, selection = _patch_inputs(tmp_path)
     output = _snapshot(tmp_path / "candidate.img", _boot(SAKISU_ENTRIES))
@@ -1207,7 +1207,7 @@ def test_patch_receipt_json_loader_is_strict(
 def test_typed_flow_preserves_rollback_patches_selected_image_and_writes_receipt(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import (
+    from mtk_nut_unlock.sakisu import (
         SakisuPatchFlow,
         SakisuPatchRequest,
         load_patch_receipt,
@@ -1266,7 +1266,7 @@ def test_typed_flow_preserves_rollback_patches_selected_image_and_writes_receipt
 def test_typed_flow_can_patch_entirely_on_windows_without_adb(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import (
+    from mtk_nut_unlock.sakisu import (
         SakisuPatchFlow,
         SakisuPatchRequest,
         load_patch_receipt,
@@ -1311,8 +1311,8 @@ def test_typed_flow_can_patch_entirely_on_windows_without_adb(
 
 
 def test_typed_worker_emits_the_verified_patch_result(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.gui.sakisu_worker import SakisuPatchWorker
-    from nebumtk_unlock_tools.sakisu import SakisuPatchFlow, SakisuPatchRequest
+    from mtk_nut_unlock.gui.sakisu_worker import SakisuPatchWorker
+    from mtk_nut_unlock.sakisu import SakisuPatchFlow, SakisuPatchRequest
 
     source = _write(tmp_path / "selected-boot.img", _boot(STOCK_ENTRIES))
     request = SakisuPatchRequest(
@@ -1351,8 +1351,8 @@ def test_typed_worker_emits_the_verified_patch_result(tmp_path: Path) -> None:
 def test_typed_worker_cancelled_before_start_creates_no_outputs_or_adb_work(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.gui.sakisu_worker import SakisuPatchWorker
-    from nebumtk_unlock_tools.sakisu import SakisuPatchFlow, SakisuPatchRequest
+    from mtk_nut_unlock.gui.sakisu_worker import SakisuPatchWorker
+    from mtk_nut_unlock.sakisu import SakisuPatchFlow, SakisuPatchRequest
 
     source = _write(tmp_path / "selected-boot.img", _boot(STOCK_ENTRIES))
     request = SakisuPatchRequest(
@@ -1387,8 +1387,8 @@ def test_typed_flow_deletes_candidate_if_receipt_write_fails(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import SakisuPatchFlow, SakisuPatchRequest
-    from nebumtk_unlock_tools.sakisu import flow as flow_module
+    from mtk_nut_unlock.sakisu import SakisuPatchFlow, SakisuPatchRequest
+    from mtk_nut_unlock.sakisu import flow as flow_module
 
     source = _write(tmp_path / "selected-boot.img", _boot(STOCK_ENTRIES))
     request = SakisuPatchRequest(
@@ -1423,7 +1423,7 @@ def test_typed_flow_deletes_candidate_if_receipt_write_fails(
 def test_typed_flow_cancel_after_candidate_publish_deletes_unaudited_candidate(
     tmp_path: Path,
 ) -> None:
-    from nebumtk_unlock_tools.sakisu import SakisuPatchFlow, SakisuPatchRequest
+    from mtk_nut_unlock.sakisu import SakisuPatchFlow, SakisuPatchRequest
 
     source = _write(tmp_path / "selected-boot.img", _boot(STOCK_ENTRIES))
     request = SakisuPatchRequest(
@@ -1449,8 +1449,8 @@ def test_typed_flow_cancel_after_candidate_publish_deletes_unaudited_candidate(
     assert not request.candidate.exists()
     assert not request.receipt.exists()
 def test_sakisu_request_requires_confirmed_source_snapshot(tmp_path: Path) -> None:
-    from nebumtk_unlock_tools.core.operation_files import snapshot_regular_file
-    from nebumtk_unlock_tools.sakisu import SakisuPatchRequest
+    from mtk_nut_unlock.core.operation_files import snapshot_regular_file
+    from mtk_nut_unlock.sakisu import SakisuPatchRequest
 
     source = _write(tmp_path / "selected-boot.img", _boot(STOCK_ENTRIES))
     kwargs = dict(

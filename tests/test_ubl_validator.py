@@ -8,21 +8,21 @@ import pytest
 from pyasn1.codec.der.encoder import encode as der_encode
 from pyasn1.type import univ
 
-from nebumtk_unlock_tools.lk.ubl.catalog import (
+from mtk_nut_unlock.lk.ubl.catalog import (
     LocatorRecord,
     PatchCatalog,
     PatchRecord,
 )
-from nebumtk_unlock_tools.lk.ubl.certs import inspect_cert_status
-from nebumtk_unlock_tools.lk.ubl.size_policy import MAX_RAW_IMAGE_GROWTH
-from nebumtk_unlock_tools.lk.ubl.workflow import (
+from mtk_nut_unlock.lk.ubl.certs import inspect_cert_status
+from mtk_nut_unlock.lk.ubl.size_policy import MAX_RAW_IMAGE_GROWTH
+from mtk_nut_unlock.lk.ubl.workflow import (
     UblError,
     run_patch,
     validate_patched_image,
     verify_files,
 )
-from nebumtk_unlock_tools.lk.vendor.liblk.image import LkImage as LibLkImage
-from nebumtk_unlock_tools.lk.vendor.liblk.structures.partition import LkPartition
+from mtk_nut_unlock.lk.vendor.liblk.image import LkImage as LibLkImage
+from mtk_nut_unlock.lk.vendor.liblk.structures.partition import LkPartition
 
 
 def _cert2(header_hash: bytes, image_hash: bytes) -> bytes:
@@ -293,7 +293,7 @@ def test_raw_image_growth_over_safety_cap_is_rejected(
     output = tmp_path / "lk-oversized.img"
     original.write_bytes(source[:used])
 
-    from nebumtk_unlock_tools.lk.vendor.liblk.structures.certificate import (
+    from mtk_nut_unlock.lk.vendor.liblk.structures.certificate import (
         Certificate,
     )
 

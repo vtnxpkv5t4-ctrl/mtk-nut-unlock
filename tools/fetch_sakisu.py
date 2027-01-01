@@ -29,13 +29,13 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from nebumtk_unlock_tools.sakisu import locations
-from nebumtk_unlock_tools.sakisu.host_importer import (
+from mtk_nut_unlock.sakisu import locations
+from mtk_nut_unlock.sakisu.host_importer import (
     OFFICIAL_WINDOWS_HOST,
     import_reviewed_host_patcher,
     load_imported_host_patcher,
 )
-from nebumtk_unlock_tools.sakisu.importer import (
+from mtk_nut_unlock.sakisu.importer import (
     OFFICIAL_APK,
     import_official_apk,
     load_imported_patcher,

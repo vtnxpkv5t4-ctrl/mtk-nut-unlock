@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.core.terminal_policy import parse_diagnostic_command
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.core.terminal_policy import parse_diagnostic_command
 
 
 @pytest.mark.parametrize(

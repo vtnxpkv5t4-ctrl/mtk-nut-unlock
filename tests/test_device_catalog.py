@@ -10,10 +10,10 @@ from cryptography.hazmat.primitives import serialization
 from cryptography.hazmat.primitives.asymmetric import ed25519
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
-from nebumtk_unlock_tools.core.device import ConnectedDevice, DeviceDetector
-from nebumtk_unlock_tools.core.errors import DeviceMatchError
-from nebumtk_unlock_tools.resources import catalog
-from nebumtk_unlock_tools.resources import offline_catalog
+from mtk_nut_unlock.core.device import ConnectedDevice, DeviceDetector
+from mtk_nut_unlock.core.errors import DeviceMatchError
+from mtk_nut_unlock.resources import catalog
+from mtk_nut_unlock.resources import offline_catalog
 
 
 def _make_pack(

@@ -19,10 +19,10 @@ audit_distribution = audit_module.audit_distribution
 
 
 def _write_release_fixture(root: Path) -> None:
-    import nebumtk_unlock_tools as nut
+    import mtk_nut_unlock as nut
 
     # The build must keep the provenance mark inside the executable.
-    (root / "NEBUMTK_UNLOCK_TOOLS.exe").write_bytes(
+    (root / "MTK_NUT_UNLOCK.exe").write_bytes(
         b"MZ" + nut.PROVENANCE_MARK.encode("utf-8") + bytes(32)
     )
     (root / "LICENSE").write_bytes(b"GNU AFFERO GENERAL PUBLIC LICENSE")
@@ -38,7 +38,7 @@ def _write_release_fixture(root: Path) -> None:
     }
     libusb = (
         root
-        / "nebumtk_unlock_tools"
+        / "mtk_nut_unlock"
         / "lk"
         / "libusb"
         / "_platform"
@@ -65,7 +65,7 @@ def test_builds_exclude_screen_mirroring_and_persistent_root_assets() -> None:
         lowered = script.casefold()
         assert "scrcpy" not in lowered
         assert "embed_ksu_resources.py" not in lowered
-        assert "nebumtk_unlock_tools/ksu" not in lowered
+        assert "mtk_nut_unlock/ksu" not in lowered
         assert "apk/ksu.apk" not in lowered
         assert "apk/sukisu.apk" not in lowered
         assert "build_device_catalog.py" in script
@@ -140,8 +140,8 @@ def test_release_audit_rejects_unsigned_devices_yaml(tmp_path: Path) -> None:
 @pytest.mark.parametrize(
     "relative",
     (
-        "nebumtk_unlock_tools/ksu/protected/manager-01.nbk",
-        "nebumtk_unlock_tools/magisk/manager.bin",
+        "mtk_nut_unlock/ksu/protected/manager-01.nbk",
+        "mtk_nut_unlock/magisk/manager.bin",
         "copied/KSU.APK",
         "copied/Sukisu.APK",
         "copied/libksud.so",
@@ -190,7 +190,7 @@ def test_distribution_audit_rejects_renamed_plaintext_preload(tmp_path: Path) ->
 
 def test_distribution_audit_rejects_manifest_hash_mismatch(tmp_path: Path) -> None:
     _write_release_fixture(tmp_path)
-    (tmp_path / "NEBUMTK_UNLOCK_TOOLS.exe").write_bytes(b"tampered")
+    (tmp_path / "MTK_NUT_UNLOCK.exe").write_bytes(b"tampered")
 
     with pytest.raises(RuntimeError, match="release manifest hash mismatch"):
         audit_distribution(tmp_path)
@@ -205,7 +205,7 @@ def test_distribution_audit_rejects_unlisted_file(tmp_path: Path) -> None:
 
 
 def test_distribution_audit_rejects_vmp_intermediate(tmp_path: Path) -> None:
-    (tmp_path / "NEBUMTK_UNLOCK_TOOLS.vmp.exe").write_bytes(b"intermediate")
+    (tmp_path / "MTK_NUT_UNLOCK.vmp.exe").write_bytes(b"intermediate")
 
     with pytest.raises(RuntimeError, match="VMP intermediate or symbol"):
         audit_distribution(tmp_path)
@@ -241,7 +241,7 @@ def test_distribution_audit_requires_the_provenance_mark_in_the_executable(
     tmp_path: Path,
 ) -> None:
     _write_release_fixture(tmp_path)
-    (tmp_path / "NEBUMTK_UNLOCK_TOOLS.exe").write_bytes(b"MZ" + bytes(64))
+    (tmp_path / "MTK_NUT_UNLOCK.exe").write_bytes(b"MZ" + bytes(64))
     audit_module.write_release_manifest(tmp_path)
 
     with pytest.raises(RuntimeError, match="provenance mark"):

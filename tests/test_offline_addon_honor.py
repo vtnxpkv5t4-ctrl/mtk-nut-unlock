@@ -10,10 +10,10 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.device import DeviceDetector
-from nebumtk_unlock_tools.flows.factory import create_flow
-from nebumtk_unlock_tools.flows.stages import DualSlotSyncFlow
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.device import DeviceDetector
+from mtk_nut_unlock.flows.factory import create_flow
+from mtk_nut_unlock.flows.stages import DualSlotSyncFlow
 from tests._payload_material import payload_source
 
 
@@ -129,7 +129,7 @@ def test_honor_reuses_existing_dual_slot_fastboot_flow(tmp_path: Path) -> None:
 def test_honor_dual_slot_flow_requires_an_operator_selected_lk(tmp_path: Path) -> None:
     """Honor must never fall back to a packaged LK."""
 
-    from nebumtk_unlock_tools.core.errors import VerificationError
+    from mtk_nut_unlock.core.errors import VerificationError
 
     profile = _profiles()["honormagic8proair"]
     flow = DualSlotSyncFlow(
@@ -168,7 +168,7 @@ def test_honor_complete_hands_the_device_back_to_the_original_slot(
     slot it happens to be booted from.
     """
 
-    from nebumtk_unlock_tools.flows import stages
+    from mtk_nut_unlock.flows import stages
 
     captured: dict[str, object] = {}
     monkeypatch.setattr(

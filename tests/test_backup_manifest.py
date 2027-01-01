@@ -8,16 +8,16 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.core import backup_export
-from nebumtk_unlock_tools.core.backup_export import (
+from mtk_nut_unlock.core import backup_export
+from mtk_nut_unlock.core.backup_export import (
     BACKUP_MANIFEST_FILENAME,
     load_dyn_backup,
     publish_to_desktop,
     validate_restore_lk_backup,
 )
-from nebumtk_unlock_tools.core.dyn_backup import DynBackup, DynBackupFile
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.core.partition import BackupRecord
+from mtk_nut_unlock.core.dyn_backup import DynBackup, DynBackupFile
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.core.partition import BackupRecord
 
 
 class _FakeStandardPaths:

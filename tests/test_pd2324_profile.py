@@ -9,9 +9,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from nebumtk_unlock_tools.core.device import ConnectedDevice, DeviceDetector
-from nebumtk_unlock_tools.core.errors import RootEscalationError
-from nebumtk_unlock_tools.core.root import RootEscalator
+from mtk_nut_unlock.core.device import ConnectedDevice, DeviceDetector
+from mtk_nut_unlock.core.errors import RootEscalationError
+from mtk_nut_unlock.core.root import RootEscalator
 from tests._payload_material import payload_source
 
 ROOT = Path(__file__).resolve().parent.parent

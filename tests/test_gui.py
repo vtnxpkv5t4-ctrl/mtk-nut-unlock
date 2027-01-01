@@ -24,18 +24,18 @@ from PySide6.QtWidgets import (
 )
 from shiboken6 import isValid
 
-from nebumtk_unlock_tools.config.store import Settings, SettingsStore
-from nebumtk_unlock_tools.core.activity import ActivityEvent, ActivityKind
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.gui import main_window as main_window_module
-from nebumtk_unlock_tools.gui import device_scan_worker as scan_worker_module
-from nebumtk_unlock_tools.gui import worker as worker_module
-from nebumtk_unlock_tools.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
-from nebumtk_unlock_tools.gui.main_window import MainWindow
-from nebumtk_unlock_tools.gui.worker import FlowWorker
-from nebumtk_unlock_tools.flows import stages as stages_module
-from nebumtk_unlock_tools.flows.base import FlowCallbacks, FlowContext
-from nebumtk_unlock_tools.flows.stages import VivoCompleteUnlockFlow
+from mtk_nut_unlock.config.store import Settings, SettingsStore
+from mtk_nut_unlock.core.activity import ActivityEvent, ActivityKind
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.gui import main_window as main_window_module
+from mtk_nut_unlock.gui import device_scan_worker as scan_worker_module
+from mtk_nut_unlock.gui import worker as worker_module
+from mtk_nut_unlock.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
+from mtk_nut_unlock.gui.main_window import MainWindow
+from mtk_nut_unlock.gui.worker import FlowWorker
+from mtk_nut_unlock.flows import stages as stages_module
+from mtk_nut_unlock.flows.base import FlowCallbacks, FlowContext
+from mtk_nut_unlock.flows.stages import VivoCompleteUnlockFlow
 
 
 PAGE_KEYS = ["device", "partitions", "authorized", "images", "advanced"]
@@ -656,7 +656,7 @@ def test_worker_rejects_cross_runtime_in_normal_mode(
     }
 
     with patch(
-        "nebumtk_unlock_tools.resources.catalog.load_device_catalog",
+        "mtk_nut_unlock.resources.catalog.load_device_catalog",
         return_value={"devices": records},
     ):
         worker.run()
@@ -1002,13 +1002,13 @@ def test_flow_worker_local_patch_uses_explicit_source_and_output(tmp_path: Path)
         source_lk=source,
     )
     with patch(
-        "nebumtk_unlock_tools.resources.catalog.load_device_catalog",
+        "mtk_nut_unlock.resources.catalog.load_device_catalog",
         return_value={"devices": {"model": {}}},
     ), patch(
-        "nebumtk_unlock_tools.gui.worker.DeviceDetector._profiles_from_mapping",
+        "mtk_nut_unlock.gui.worker.DeviceDetector._profiles_from_mapping",
         return_value={"model": profile},
     ), patch(
-        "nebumtk_unlock_tools.gui.worker.create_flow",
+        "mtk_nut_unlock.gui.worker.create_flow",
         return_value=flow,
     ):
         worker.run()

@@ -8,8 +8,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtWidgets import QApplication
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.gui.settings_dialog import SettingsDialog
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.gui.settings_dialog import SettingsDialog
 
 
 def test_settings_dialog_shows_custom_su_as_read_only_advanced_owned_state() -> None:

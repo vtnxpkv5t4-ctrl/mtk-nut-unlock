@@ -22,8 +22,8 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import AdbTimeoutError, RootEscalationError
-from nebumtk_unlock_tools.core.root import RootEscalator
+from mtk_nut_unlock.core.errors import AdbTimeoutError, RootEscalationError
+from mtk_nut_unlock.core.root import RootEscalator
 
 ROOT = Path(__file__).resolve().parents[1]
 

@@ -139,7 +139,7 @@ class IntegratedTitleBar(QFrame):
         self.brand_mark.setFixedSize(22, 22)
         layout.addWidget(self.brand_mark)
 
-        self.title_label = QLabel("NEBUMTK · MTK TOOLBOX", self)
+        self.title_label = QLabel("MTK NUT Unlock · MTK TOOLBOX", self)
         self.title_label.setObjectName("windowTitle")
         layout.addWidget(self.title_label)
         layout.addStretch(1)

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.core.operation_files import OperationFiles
-from nebumtk_unlock_tools.core.workspace import WorkspaceManager
+from mtk_nut_unlock.core.operation_files import OperationFiles
+from mtk_nut_unlock.core.workspace import WorkspaceManager
 
 
 FORBIDDEN_WORKSPACE_APIS = {
@@ -56,7 +56,7 @@ def test_workspace_exposes_only_minimal_boundary_and_no_session_registry_apis() 
 
 
 def test_workspace_module_does_not_export_session_state_symbols() -> None:
-    import nebumtk_unlock_tools.core.workspace as workspace_module
+    import mtk_nut_unlock.core.workspace as workspace_module
 
     assert FORBIDDEN_MODULE_SYMBOLS.isdisjoint(dir(workspace_module))
 

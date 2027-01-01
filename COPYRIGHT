@@ -1,8 +1,13 @@
-NEBUMTK Unlock Tools (NEBUMTK / NUT)
+MTK NUT Unlock — a fork of NEBUMTK Unlock Tools (NEBUMTK / NUT)
 Copyright (c) 2026 雾月星辰 & MLXC <github@XingChenRS>
 Upstream: https://github.com/XingChenRS
 SPDX-License-Identifier: AGPL-3.0-only
 Provenance mark: NBMTK-canary-7f3a91c4e8b2d05f
+
+This fork (version 2.0.0+fork.1, package mtk-nut-unlock) redistributes the
+upstream work under the same AGPL-3.0-only terms. The original authorship,
+upstream link and provenance marks above are kept intact as the licence
+requires; they identify the work this fork is derived from.
 
 This program is free software: you can redistribute it and/or modify it under
 the terms of the GNU Affero General Public License, version 3 only, as published

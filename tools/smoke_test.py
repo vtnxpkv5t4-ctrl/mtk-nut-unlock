@@ -13,10 +13,10 @@ if __package__ in (None, ""):
 
 def main() -> int:
     try:
-        from nebumtk_unlock_tools.app import project_root, workspace_root
-        from nebumtk_unlock_tools.core.device import DeviceDetector
-        from nebumtk_unlock_tools.resources.catalog import load_device_catalog
-        from nebumtk_unlock_tools.resources.loader import ResourceLoader
+        from mtk_nut_unlock.app import project_root, workspace_root
+        from mtk_nut_unlock.core.device import DeviceDetector
+        from mtk_nut_unlock.resources.catalog import load_device_catalog
+        from mtk_nut_unlock.resources.loader import ResourceLoader
         from PySide6.QtWidgets import QApplication
 
         root = project_root()
@@ -33,7 +33,7 @@ def main() -> int:
 
         app = QApplication(sys.argv)
         from PySide6.QtCore import QEvent
-        from nebumtk_unlock_tools.gui.main_window import MainWindow
+        from mtk_nut_unlock.gui.main_window import MainWindow
 
         window = MainWindow(root, workspace_root())
         print("mainwindow ok")

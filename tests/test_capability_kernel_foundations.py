@@ -6,20 +6,20 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.config.store import Settings
-from nebumtk_unlock_tools.core.adb import AdbClient
-from nebumtk_unlock_tools.core.device import DeviceDetector, DeviceProfile
-from nebumtk_unlock_tools.core.errors import AdbError
-from nebumtk_unlock_tools.core.runner import CommandResult
-from nebumtk_unlock_tools.flows.base import FlowContext
-from nebumtk_unlock_tools.flows import stages
-from nebumtk_unlock_tools.gui import device_scan_worker as scan_worker_module
+from mtk_nut_unlock.config.store import Settings
+from mtk_nut_unlock.core.adb import AdbClient
+from mtk_nut_unlock.core.device import DeviceDetector, DeviceProfile
+from mtk_nut_unlock.core.errors import AdbError
+from mtk_nut_unlock.core.runner import CommandResult
+from mtk_nut_unlock.flows.base import FlowContext
+from mtk_nut_unlock.flows import stages
+from mtk_nut_unlock.gui import device_scan_worker as scan_worker_module
 
 from tests._payload_material import compile_or_skip
-from nebumtk_unlock_tools.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
-from nebumtk_unlock_tools.gui.worker import UtilityWorker
-from nebumtk_unlock_tools.lk import ubl_service
-from nebumtk_unlock_tools.lk.ubl_service import InternalUblPatcher
+from mtk_nut_unlock.gui.device_scan_worker import DeviceScanResult, DeviceScanWorker
+from mtk_nut_unlock.gui.worker import UtilityWorker
+from mtk_nut_unlock.lk import ubl_service
+from mtk_nut_unlock.lk.ubl_service import InternalUblPatcher
 from tools.model_catalog import compile_catalog
 
 

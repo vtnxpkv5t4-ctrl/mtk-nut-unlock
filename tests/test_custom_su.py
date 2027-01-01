@@ -8,10 +8,10 @@ from types import SimpleNamespace
 
 import pytest
 
-from nebumtk_unlock_tools.config.store import Settings, SettingsStore
-from nebumtk_unlock_tools.core.adb import AdbClient
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.core.runner import CommandResult
+from mtk_nut_unlock.config.store import Settings, SettingsStore
+from mtk_nut_unlock.core.adb import AdbClient
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.core.runner import CommandResult
 
 
 @pytest.mark.parametrize(
@@ -25,7 +25,7 @@ from nebumtk_unlock_tools.core.runner import CommandResult
     ],
 )
 def test_custom_su_accepts_one_safe_android_executable_token(value: str) -> None:
-    from nebumtk_unlock_tools.core.su import validate_custom_su
+    from mtk_nut_unlock.core.su import validate_custom_su
 
     assert validate_custom_su(value) == value
 
@@ -54,14 +54,14 @@ def test_custom_su_accepts_one_safe_android_executable_token(value: str) -> None
     ],
 )
 def test_custom_su_rejects_non_token_shell_syntax(value: str) -> None:
-    from nebumtk_unlock_tools.core.su import validate_custom_su
+    from mtk_nut_unlock.core.su import validate_custom_su
 
     with pytest.raises(ValueError, match="custom su"):
         validate_custom_su(value)
 
 
 def test_su_provider_keeps_protected_runtime_and_custom_setting_separate() -> None:
-    from nebumtk_unlock_tools.core.su import resolve_su_provider
+    from mtk_nut_unlock.core.su import resolve_su_provider
 
     settings = Settings(custom_su="/data/local/tmp/operator-su")
 
@@ -103,7 +103,7 @@ class ProbeAdb:
 
 
 def test_custom_su_probe_runs_only_fixed_id_without_grant_request() -> None:
-    from nebumtk_unlock_tools.core.su import probe_custom_su
+    from mtk_nut_unlock.core.su import probe_custom_su
 
     adb = ProbeAdb([])
 
@@ -115,7 +115,7 @@ def test_custom_su_probe_runs_only_fixed_id_without_grant_request() -> None:
 
 
 def test_custom_su_probe_rejects_oversized_device_uid_as_verification_error() -> None:
-    from nebumtk_unlock_tools.core.su import probe_custom_su
+    from mtk_nut_unlock.core.su import probe_custom_su
 
     class OversizedUidAdb(ProbeAdb):
         def shell(self, *args, **kwargs) -> CommandResult:
@@ -161,7 +161,7 @@ def test_flow_context_custom_provider_probes_without_protected_escalation(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows.base import FlowContext
+    from mtk_nut_unlock.flows.base import FlowContext
 
     adb = ProbeAdb([])
     context = FlowContext(
@@ -192,7 +192,7 @@ def test_root_provider_prefers_global_shell_su_before_custom(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import base
+    from mtk_nut_unlock.flows import base
 
     context = base.FlowContext(
         tmp_path,
@@ -224,7 +224,7 @@ def test_custom_su_is_tried_after_profile_and_global_su_in_emergency_mode(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    from nebumtk_unlock_tools.flows import base
+    from mtk_nut_unlock.flows import base
 
     custom = "/data/local/tmp/operator-su"
     context = base.FlowContext(

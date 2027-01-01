@@ -16,7 +16,7 @@
 
 ## 源码真相
 
-- `nebumtk_unlock_tools/` 是产品，`tests/` 是可执行契约。
+- `mtk_nut_unlock/` 是产品，`tests/` 是可执行契约。
 - `docs/PROJECT_STATE.md` 是当前交接文档：只写现在的架构、风险、已验证命令与待决事项，
   不写流水账。
 - `docs/OFFLINE_RELEASE_DESIGN.md` 是发行/安全契约。

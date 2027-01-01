@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from nebumtk_unlock_tools.core.runner import CommandResult
+from mtk_nut_unlock.core.runner import CommandResult
 
 
 def test_legacy_standalone_root_routes_stay_absent(tmp_path) -> None:
-    from nebumtk_unlock_tools.config.store import Settings
-    from nebumtk_unlock_tools.flows.factory import create_flow
+    from mtk_nut_unlock.config.store import Settings
+    from mtk_nut_unlock.flows.factory import create_flow
 
     for flow_kind in ("kernelsu_root", "auto_prepare_unlock"):
         with pytest.raises(ValueError, match="未知 flow_kind"):
@@ -17,7 +17,7 @@ def test_legacy_standalone_root_routes_stay_absent(tmp_path) -> None:
 
 
 def test_adb_kernel_release_uses_non_root_uname(monkeypatch: pytest.MonkeyPatch) -> None:
-    from nebumtk_unlock_tools.core.adb import AdbClient
+    from mtk_nut_unlock.core.adb import AdbClient
 
     adb = AdbClient(serial="SERIAL")
     calls: list[tuple[str, dict]] = []

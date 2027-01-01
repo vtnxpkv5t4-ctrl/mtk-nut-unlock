@@ -7,20 +7,22 @@ from pathlib import Path
 
 import pytest
 
-import nebumtk_unlock_tools
-from nebumtk_unlock_tools.build_profile import CLIENT_VERSION
+import mtk_nut_unlock
+from mtk_nut_unlock.build_profile import CLIENT_VERSION
 from tools import audit_provenance
 
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_release_version_is_consistent_at_200() -> None:
+def test_release_version_is_consistent_at_fork_of_200() -> None:
     metadata = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
 
-    assert nebumtk_unlock_tools.__version__ == "2.0.0"
+    # The fork tracks upstream 2.0.0; CLIENT_VERSION stays a bare X.Y.Z because
+    # the model-catalog contract parses exactly three numeric components.
+    assert mtk_nut_unlock.__version__.startswith("2.0.0+")
     assert CLIENT_VERSION == "2.0.0"
-    assert metadata["project"]["version"] == "2.0.0"
+    assert metadata["project"]["version"] == mtk_nut_unlock.__version__
     assert metadata["project"]["license"]["text"] == "AGPL-3.0-only"
 
 
@@ -50,12 +52,12 @@ def test_every_first_party_file_carries_the_authorship_headers() -> None:
 
 
 def test_the_licence_and_the_package_carry_the_provenance_marks() -> None:
-    assert nebumtk_unlock_tools.__copyright__ == (
+    assert mtk_nut_unlock.__copyright__ == (
         "Copyright (c) 2026 雾月星辰 & MLXC <github@XingChenRS>"
     )
-    assert nebumtk_unlock_tools.__license__ == "AGPL-3.0-only"
-    assert nebumtk_unlock_tools.check_provenance(
-        (ROOT / "nebumtk_unlock_tools" / "__init__.py").read_text(encoding="utf-8")
+    assert mtk_nut_unlock.__license__ == "AGPL-3.0-only"
+    assert mtk_nut_unlock.check_provenance(
+        (ROOT / "mtk_nut_unlock" / "__init__.py").read_text(encoding="utf-8")
     )
 
     licence = (ROOT / "LICENSE").read_text(encoding="utf-8")
@@ -63,16 +65,16 @@ def test_the_licence_and_the_package_carry_the_provenance_marks() -> None:
     assert "Copyright (c)" not in licence, "LICENSE must stay scanner-friendly"
 
     notice = (ROOT / "COPYRIGHT").read_text(encoding="utf-8")
-    assert nebumtk_unlock_tools.PROVENANCE_TOKEN in notice
+    assert mtk_nut_unlock.PROVENANCE_TOKEN in notice
     assert "雾月星辰 & MLXC" in notice
     assert "AGPL-3.0-only" in notice
     assert "GNU AFFERO GENERAL PUBLIC LICENSE" in licence
 
 
 def test_license_notice_is_printable_and_complete() -> None:
-    notice = nebumtk_unlock_tools.license_notice()
-    assert nebumtk_unlock_tools.PROVENANCE_MARK in notice
-    assert nebumtk_unlock_tools.PROVENANCE_TOKEN in notice
+    notice = mtk_nut_unlock.license_notice()
+    assert mtk_nut_unlock.PROVENANCE_MARK in notice
+    assert mtk_nut_unlock.PROVENANCE_TOKEN in notice
     assert "GNU Affero General Public License" in notice
 
 
@@ -83,7 +85,7 @@ def test_provenance_scan_finds_a_stripped_copy(tmp_path: Path) -> None:
     copied.parent.mkdir()
     copied.write_text(
         "import os\n"
-        f"mark = {nebumtk_unlock_tools.PROVENANCE_MARK!r}\n"
+        f"mark = {mtk_nut_unlock.PROVENANCE_MARK!r}\n"
         "def main():\n    return 1\n",
         encoding="utf-8",
     )
@@ -91,7 +93,7 @@ def test_provenance_scan_finds_a_stripped_copy(tmp_path: Path) -> None:
     report = audit_provenance.scan(tmp_path)
     assert report["evidence"], "verbatim copy without notices must be detected"
     assert any(
-        nebumtk_unlock_tools.PROVENANCE_MARK in entry["markers"]
+        mtk_nut_unlock.PROVENANCE_MARK in entry["markers"]
         for entry in report["evidence"]
     )
 
@@ -116,16 +118,16 @@ def test_provenance_gate_rejects_a_file_that_lost_its_header(tmp_path: Path) -> 
 
 @pytest.mark.parametrize("name", ("COPYRIGHT", "docs/PROVENANCE.md"))
 def test_provenance_gate_rejects_a_missing_document(tmp_path: Path, name: str) -> None:
-    (tmp_path / "nebumtk_unlock_tools").mkdir()
-    (tmp_path / "nebumtk_unlock_tools" / "__init__.py").write_text(
+    (tmp_path / "mtk_nut_unlock").mkdir()
+    (tmp_path / "mtk_nut_unlock" / "__init__.py").write_text(
         "PROVENANCE_MARK = "
-        f"{nebumtk_unlock_tools.PROVENANCE_MARK!r}\n"
-        f"PROVENANCE_TOKEN = {nebumtk_unlock_tools.PROVENANCE_TOKEN!r}\n",
+        f"{mtk_nut_unlock.PROVENANCE_MARK!r}\n"
+        f"PROVENANCE_TOKEN = {mtk_nut_unlock.PROVENANCE_TOKEN!r}\n",
         encoding="utf-8",
     )
     for relative in ("README.md", "NOTICE.md"):
         path = tmp_path / relative
-        path.write_text(nebumtk_unlock_tools.PROVENANCE_TOKEN, encoding="utf-8")
+        path.write_text(mtk_nut_unlock.PROVENANCE_TOKEN, encoding="utf-8")
 
     violations = audit_provenance.audit_self(tmp_path)
     assert any(name in item for item in violations)
@@ -134,7 +136,7 @@ def test_provenance_gate_rejects_a_missing_document(tmp_path: Path, name: str) -
 def test_structural_scan_catches_a_renamed_copy_without_notices(tmp_path: Path) -> None:
     """Stripping headers, the token line and the filename still leaves the code."""
 
-    source = ROOT / "nebumtk_unlock_tools" / "lk" / "ubl" / "patcher.py"
+    source = ROOT / "mtk_nut_unlock" / "lk" / "ubl" / "patcher.py"
     stripped = [
         line
         for line in source.read_text(encoding="utf-8").splitlines()
@@ -155,5 +157,5 @@ def test_every_first_party_file_ends_with_the_watermark_line() -> None:
         text = path.read_text(encoding="utf-8")
         if not text.strip():
             continue
-        assert text.rstrip().endswith(nebumtk_unlock_tools.PROVENANCE_TOKEN), path
+        assert text.rstrip().endswith(mtk_nut_unlock.PROVENANCE_TOKEN), path
 # provenance: NBMTK-canary-7f3a91c4e8b2d05f

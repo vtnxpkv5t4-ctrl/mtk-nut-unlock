@@ -9,7 +9,7 @@ from ctypes import Structure, c_char, c_uint, c_uint8, sizeof
 from enum import IntEnum, unique
 from typing import ClassVar, Union
 
-from nebumtk_unlock_tools.lk.vendor.liblk.constants import Magic
+from mtk_nut_unlock.lk.vendor.liblk.constants import Magic
 
 
 class ImageType(Structure):

@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from nebumtk_unlock_tools.core.errors import VerificationError
-from nebumtk_unlock_tools.core.operation_files import OperationFiles, VerifiedFileSnapshot
+from mtk_nut_unlock.core.errors import VerificationError
+from mtk_nut_unlock.core.operation_files import OperationFiles, VerifiedFileSnapshot
 
 
 def test_copy_input_freezes_metadata_and_private_copy(tmp_path: Path) -> None:

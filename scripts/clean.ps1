@@ -10,22 +10,22 @@ $paths = @(
     ".pytest_cache",
     ".pytest-unused",
     "build",
-    "nebumtk_unlock_tools.egg-info",
-    "NEBUMTK_UNLOCK_TOOLS.build",
-    "NEBUMTK_UNLOCK_TOOLS.onefile-build",
-    "nebumtk_unlock_tools.build",
+    "mtk_nut_unlock.egg-info",
+    "MTK_NUT_UNLOCK.build",
+    "MTK_NUT_UNLOCK.onefile-build",
+    "mtk_nut_unlock.build",
     "__main__.build",
-    "dist\NEBUMTK_UNLOCK_TOOLS.build",
-    "dist\NEBUMTK_UNLOCK_TOOLS.onefile-build",
-    "dist\nebumtk_unlock_tools.build",
+    "dist\MTK_NUT_UNLOCK.build",
+    "dist\MTK_NUT_UNLOCK.onefile-build",
+    "dist\mtk_nut_unlock.build",
     "dist\__main__.build"
 )
 
 if ($IncludeRelease) {
     $paths += @(
         "dist",
-        "NEBUMTK_UNLOCK_TOOLS.dist",
-        "nebumtk_unlock_tools.dist",
+        "MTK_NUT_UNLOCK.dist",
+        "mtk_nut_unlock.dist",
         "__main__.dist"
     )
 }
