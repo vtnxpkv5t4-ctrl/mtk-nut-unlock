@@ -152,7 +152,13 @@ def test_cleanup_fails_closed_when_operation_directory_is_replaced_by_symlink(tm
     except OSError as exc:
         pytest.skip(f"directory symlink creation unavailable: {exc}")
 
-    with pytest.raises(VerificationError, match="operation directory"):
+    # Machines with symlink privilege hit the reparse rejection inside
+    # _directory_identity; machines without it skip at creation. Either way
+    # cleanup() must fail closed and leave the replacement untouched.
+    with pytest.raises(
+        VerificationError,
+        match=r"(?i)(operation directory|symlink/reparse objects are rejected)",
+    ):
         operation.cleanup()
 
     assert original_directory.exists()
