@@ -41,6 +41,7 @@ def _candidate_dll_paths() -> list[Path]:
         import libusb
 
         pkg = Path(libusb.__file__).resolve().parent
+        paths.append(pkg / "_platform" / "_windows" / arch / "libusb-1.0.dll")
         paths.append(pkg / "_platform" / "windows" / arch / "libusb-1.0.dll")
         paths.append(pkg / "libusb-1.0.dll")
     except ImportError:
