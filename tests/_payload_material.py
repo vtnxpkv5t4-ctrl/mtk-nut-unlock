@@ -9,6 +9,7 @@ present instead of failing a fresh checkout.
 
 from __future__ import annotations
 
+import json
 from pathlib import Path
 
 import pytest
@@ -47,10 +48,23 @@ def compile_or_skip(catalog_path: Path):
 
 
 def xingc_catalog_or_skip() -> Path:
-    """Path to the operator's Xingc patch catalog, skipping when absent."""
+    """Path to the operator's Xingc patch catalog, skipping when absent.
+
+    A skeleton catalog whose locators are still placeholders is not operator
+    material either: tests that validate real locators must skip, not fail.
+    """
+
     path = ROOT / "xingc_sources" / "xingc_vivo.json"
     if not path.is_file():
         pytest.skip("operator Xingc material not present: xingc_sources/xingc_vivo.json")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    patches = raw.get("patches") if isinstance(raw, dict) else None
+    if isinstance(patches, list) and any(
+        "PLACEHOLDER" in str(entry.get("principle", "")) or "PLACEHOLDER" in str(entry.get("summary", ""))
+        for entry in patches
+        if isinstance(entry, dict)
+    ):
+        pytest.skip("operator Xingc catalog is a placeholder skeleton, not real material")
     return path
 
 
